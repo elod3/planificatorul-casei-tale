@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Planificatorul Casei Tale — 60 de pagini de exerciții, tabele și planșe la scară pentru oamenii care își construiesc casa, plus calculatorul online de cost. 250 lei.">
+<meta name="description" content="Planificatorul Casei Tale — 60 de pagini de exerciții, tabele și planșe la scară pentru oamenii care își construiesc casa. 250 lei.">
 <meta property="og:title" content="Planificatorul Casei Tale">
 <meta property="og:description" content="Pune viața ta în planul casei. Planificatorul Casei Tale, de la Buildwise. 250 lei.">
 <meta property="og:type" content="website">
@@ -90,7 +90,7 @@ p{margin:0 0 .9em;text-wrap:pretty}p:last-child{margin-bottom:0}
   font-family:"Bricolage Grotesque","Archivo",sans-serif;font-weight:800;
   font-size:clamp(7rem,17vw,15rem);line-height:.8;color:var(--brand);opacity:.5;
   letter-spacing:-.06em;font-variation-settings:"wdth" 88}
-@media (max-width:760px){.mark{font-size:9rem;right:-1%;opacity:.35}}
+@media (max-width:760px){.mark{font-size:9rem;right:0;opacity:.35}}
 .corner{position:absolute;width:13px;height:13px;pointer-events:none;opacity:.55}
 .corner::before,.corner::after{content:"";position:absolute;background:var(--brand-deep)}
 .corner::before{left:0;top:0;width:100%;height:1px}
@@ -224,6 +224,9 @@ h1 .w{display:inline-block;white-space:nowrap}
 .book.float{animation:floaty 7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.book.float{animation:none}}
 
+/* desenele și prețul nu au voie să lărgească pagina pe telefon */
+.sec{overflow-x:clip}
+
 /* ---------- bandă rulantă ---------- */
 .ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   padding:.7rem 0;margin-top:2.2rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
@@ -250,21 +253,6 @@ h1 .w{display:inline-block;white-space:nowrap}
 .vcard.hot::before{content:"";position:absolute;inset:-60% -20% auto -20%;height:180%;z-index:0;
   background:radial-gradient(closest-side,rgba(var(--red-glow),.16),transparent 70%);pointer-events:none}
 .vcard>*{position:relative;z-index:1}
-
-/* ---------- calculatorul BuildWise ---------- */
-.cal-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.6rem,3.4vw,3rem);
-  align-items:center;margin-top:2rem}
-@media (max-width:900px){.cal-grid{grid-template-columns:1fr}}
-.cal-grid p{margin-top:1rem;color:var(--ink-2);line-height:1.6}
-.cal-grid p strong{color:var(--ink)}
-.cal-ex{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;gap:.7rem}
-.cal-ex li{position:relative;padding-left:1.5rem;color:var(--ink-2);font-size:.97rem;line-height:1.5}
-.cal-ex li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--red);font-weight:700}
-.cal-shot{margin:0}
-.cal-shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:0 26px 44px -22px rgba(22,21,27,.4)}
-.cal-shot figcaption{font-family:"DM Mono",monospace;font-size:.66rem;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--ink-2);margin-top:.9rem;text-align:center}
 
 /* ---------- acordeoane ---------- */
 .acc{display:grid;gap:.55rem;margin-top:2.2rem}
@@ -325,13 +313,6 @@ h1 .w{display:inline-block;white-space:nowrap}
 .sheet.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:40px;
   transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,
     transparent,rgba(22,21,27,.10) 38%,rgba(22,21,27,.16) 50%,rgba(22,21,27,.10) 62%,transparent)}
-/* inventarul: clar sus, estompat de la mijloc în jos */
-.sheet.teaser img{mask-image:linear-gradient(180deg,#000 0 42%,rgba(0,0,0,.25) 78%,rgba(0,0,0,.12) 100%);
-  -webkit-mask-image:linear-gradient(180deg,#000 0 42%,rgba(0,0,0,.25) 78%,rgba(0,0,0,.12) 100%)}
-.sheet.teaser::before{content:"";position:absolute;inset:42% 0 0;pointer-events:none;z-index:1;
-  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
-  mask-image:linear-gradient(180deg,transparent,#000 24%);
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 24%)}
 .sheet .mag{position:absolute;right:.65rem;bottom:.65rem;z-index:2;display:flex;align-items:center;gap:.4rem;
   background:var(--ink-block);color:#fff;font-family:"DM Mono",monospace;font-size:.56rem;
   letter-spacing:.16em;text-transform:uppercase;padding:.4rem .7rem;border-radius:var(--r-pill);
@@ -393,11 +374,14 @@ h1 .w{display:inline-block;white-space:nowrap}
   mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
 .revs{display:flex;width:max-content;padding:.4rem 0;
   animation:revcurge 60s linear infinite;will-change:transform}
-.revmarq:hover .revs,.revmarq:focus-within .revs{animation-play-state:paused}
+@media (hover:hover){.revmarq:hover .revs{animation-play-state:paused}}
+.revmarq:focus-within .revs{animation-play-state:paused}
 @keyframes revcurge{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 /* banda curge și cu „reduce motion” pornit: e lentă și se oprește la atingere */
 .revmarq:active .revs{animation-play-state:paused}
-.rev{flex:0 0 min(86vw,370px);margin-right:.9rem;background:var(--paper-2);border:1px solid var(--line);
+/* lățime pe card, nu doar flex-basis: Safari și Firefox calculează max-content-ul benzii
+   din textul pe un singur rând, iar -50% ar duce banda în gol */
+.rev{flex:none;width:min(86vw,370px);margin-right:.9rem;background:var(--paper-2);border:1px solid var(--line);
   border-radius:var(--r-lg);padding:1.35rem 1.3rem;
   display:flex;flex-direction:column;gap:.75rem;white-space:normal}
 .rev q{quotes:none;font-size:.95rem;line-height:1.5;color:var(--ink);flex:1}
@@ -407,7 +391,7 @@ h1 .w{display:inline-block;white-space:nowrap}
   color:var(--ink-2);flex:none;margin-top:.6rem}
 .rev .who div{margin-top:.6rem}
 .rev .who b{display:block;font-size:.86rem;font-weight:600}
-.rev .who span{display:block;font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.1em;
+.rev .who span:not(.av){display:block;font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ink-3);margin-top:.1rem}
 .demo{display:inline-flex;align-items:center;gap:.5rem;background:var(--peach-soft);color:var(--ink-2);
   border:1px dashed var(--red);border-radius:var(--r-pill);padding:.35rem .9rem;
@@ -636,8 +620,7 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
       <p class="hero-tag rv">Pune viața ta în planul casei.</p>
       <p class="hero-autori rv">Creat de arh. Alin Ionescu &amp; arh. Anca Oprea</p>
       <p class="hero-sub rv">Clarifică prin exerciții felul în care vrei să locuiești, spațiile de
-        care ai nevoie și prioritățile bugetului. Apoi vezi în calculatorul online inclus cât costă
-        fiecare decizie.</p>
+        care ai nevoie și prioritățile bugetului.</p>
       <div class="hero-cta rv">
         <a class="btn btn-primary" href="#pret" data-buy>Cumpără · <span data-pret>250 lei</span></a>
         <a class="btn btn-ghost lift" href="#continut">Ce conține</a>
@@ -653,7 +636,7 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
           <span class="b-hinge"></span>
         </div>
       </div>
-      <span class="book-chip">PDF · 60 pagini · + calculator costuri</span>
+      <span class="book-chip">PDF · 60 pagini</span>
     </div>
   </div>
   <div class="wrap stage ticker rv" aria-hidden="true"><ul id="tick"></ul></div>
@@ -742,45 +725,6 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
       <figure><span class="pic"><img src="assets/img/mobilier-dormitor.webp" alt="Șablon mobilier dormitor și baie, desenat la scară" loading="lazy"></span><figcaption>Șablon mobilier · Dormitor, baie</figcaption></figure>
     </div>
 
-  </div>
-</section>
-
-<!-- ════════ 4 · CALCULATORUL BUILDWISE ════════ -->
-<section class="sec" id="calculator">
-  <div class="deco">
-    <svg class="sk" viewBox="0 0 280 200" style="right:0%;top:10%;width:min(28%,270px)" aria-hidden="true">
-      <path d="M40 30 h200 v140 h-200 z" pathLength="1"/>
-      <path d="M40 66 h200" class="fine" pathLength="1"/>
-      <path d="M70 90 h40 M130 90 h40 M190 90 h40" class="fine" pathLength="1"/>
-      <path d="M70 118 h40 M130 118 h40 M190 118 h40" class="fine" pathLength="1"/>
-      <path d="M70 146 h40 M130 146 h40 M190 146 h40" class="fine" pathLength="1"/>
-      <text x="52" y="58">estimare</text>
-    </svg>
-  </div>
-  <div class="wrap stage">
-    <p class="eyebrow rv">Bonus · inclus la achiziție</p>
-    <h2 class="rv">Cât te costă spațiul<br>pe care tocmai l-ai pus pe hârtie?</h2>
-
-    <div class="cal-grid">
-      <div class="rv">
-        <p class="lede">Primești acces la calculatorul online <b>BuildWise</b>.</p>
-        <p><strong>Tu știi cât te costă fiecare decizie pentru locuința visurilor tale?</strong></p>
-        <ul class="cal-ex">
-          <li>Adaugi încă un dormitor de oaspeți de 12 m²? Vezi cât crește costul estimat.</li>
-          <li>Schimbi nivelul de izolare? Estimarea se actualizează.</li>
-          <li>Alegi echipe pe etape în locul unei antreprize generale? Vezi diferența.</li>
-        </ul>
-        <p>Din câteva click-uri în calculatorul online descoperi dacă ce ai în minte se încadrează
-          în buget.</p>
-        <p><strong>Costul estimat pentru casa la cheie rămâne tot timpul pe ecran și se
-          actualizează la fiecare decizie.</strong></p>
-      </div>
-      <figure class="cal-shot rv">
-        <img src="assets/img/calculator-buildwise.webp" width="1600" height="1037" loading="lazy"
-             alt="Calculatorul BuildWise: etapele construirii casei, cu estimarea de cost actualizată la fiecare decizie">
-        <figcaption>Primești acces după achiziția Planificatorului.</figcaption>
-      </figure>
-    </div>
   </div>
 </section>
 
@@ -1013,8 +957,7 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
 const CONFIG = {
   pret: '250 lei',                           // prețul, așa cum se afișează peste tot
   buyUrl: 'https://inhabitstudio.ro/cos?add-to-cart=4869',  // linkul de plată (coșul WooCommerce); '#' = comandă prin email
-  orderEmail: 'office@inhabitstudio.ro',     // unde vin comenzile cât timp nu e link de plată
-  calculator: 'https://calculator-inhabit.netlify.app/'   // calculatorul BuildWise, primit la achiziție
+  orderEmail: 'office@inhabitstudio.ro'      // unde vin comenzile cât timp nu e link de plată
 };
 /* ═══════════════════════════════════════════════ */
 
@@ -1227,12 +1170,14 @@ function accord(){
 
 /* ─── dispozitive: monitor, laptop, tabletă, telefon ─── */
 /* Paginile din caiet, afișate ca foi, nu în machete de dispozitiv.
-   O linie pe pagină: [fișier, titlu, referință, 'spread'|'pagina', 'teaser' pentru estompare] */
+   Toate sunt pagini duble din PDF, la aceeași mărime: [fișier, titlu, referință] */
 const PAGINI=[
- ['assets/img/pagina-harta.webp','Harta procesului','Capitolul 0 · p. 2–3','spread'],
- ['assets/img/pagina-intrebari-16.webp','Întrebări despre stilul de viață','Capitolul 2 · p. 16','pagina'],
- ['assets/img/pagina-energetic.webp','Checklist energetic','Capitolul 4 · p. 39','pagina'],
- ['assets/img/pagina-buget.webp','Tabel de buget pe camere','Capitolul 6 · p. 46–47','spread']
+ ['foaie-02','Important','Începutul caietului'],
+ ['foaie-05','Harta simplificată a procesului','Capitolul 0 · p. 2–3'],
+ ['foaie-08','Citește terenul prin 7 lentile esențiale','Capitolul 1 · p. 8–9'],
+ ['foaie-11','50 de întrebări esențiale','Capitolul 2 · p. 14–15'],
+ ['foaie-23','Nivel de ambiție energetică','Capitolul 4 · p. 38–39'],
+ ['foaie-29','Buget și optimizări','Capitolul 6 · p. 50–51']
 ];
 function pagini(){
   const t=$('#pagetrack'), dots=$('#dots'), w=$('.pagewrap'); if(!t) return;
@@ -1240,13 +1185,14 @@ function pagini(){
   let i=0, trasa=null, mutat=false;
   PAGINI.forEach((p,k)=>{
     const s=document.createElement('div'); s.className='pageslide'+(k?'':' on');
-    const cls='sheet'+(p[3]==='spread'?' spread':'')+(p[4]==='teaser'?' teaser':'');
-    s.innerHTML='<figure><button type="button" class="'+cls+'" aria-label="Mărește: '+esc(p[1])+'">'+
-      '<img src="'+p[0]+'" alt="'+esc(p[1])+', pagină din Planificatorul Casei Tale" loading="lazy">'+
+    const src='assets/img/'+p[0];
+    s.innerHTML='<figure><button type="button" class="sheet spread" aria-label="Mărește: '+esc(p[1])+'">'+
+      '<img src="'+src+'.webp" srcset="'+src+'-1200.webp 1200w,'+src+'.webp 2400w" sizes="(max-width:920px) 100vw,880px" '+
+      'width="2400" height="1698" alt="'+esc(p[1])+', pagină din Planificatorul Casei Tale" '+(k<2?'':'loading="lazy"')+'>'+
       '<span class="mag">Atinge pentru mărire</span></button>'+
       '<figcaption class="pagecap"><b>'+esc(p[1])+'</b><span>'+esc(p[2])+'</span></figcaption></figure>';
     // clic pe foaie = mărire, dar nu la sfârșitul unei glisări
-    $('button',s).addEventListener('click',()=>{ if(!mutat) openLb(p[0],p[1],p[2]); });
+    $('button',s).addEventListener('click',()=>{ if(!mutat) openLb(src+'.webp',p[1],p[2]); });
     t.appendChild(s);
     const b=document.createElement('button'); b.type='button';
     b.className=k?'':'on'; b.setAttribute('aria-label','Pagina '+(k+1)+': '+p[1]);
@@ -1273,6 +1219,8 @@ function pagini(){
     i=(n+PAGINI.length)%PAGINI.length;
     aseaza(-i*lat(),false);
     foi().forEach((s,k)=>s.classList.toggle('on',k===i));
+    // foaia următoare e deja încărcată când ajungi la ea
+    const urm=$('img',foi()[(i+1)%PAGINI.length]); if(urm) urm.loading='eager';
     $$('button',dots).forEach((b,k)=>b.classList.toggle('on',k===i));
     inalta();
   }
@@ -1433,10 +1381,9 @@ function headings(){
   });
 }
 
-/* ─── calculator ─── */
 /* ─── FAQ ─── */
 const FAQ=[
-['Ce primesc de fapt?','<b>Claritate.</b> Concret: un PDF de 60 de pagini, format A4, cu nouă capitole — harta procesului în 16 pași, verificările pentru teren, 50 de întrebări pentru temă, foi cu caroiaj de 1 m², patru planșe de mobilier la scară, principiile caselor eficiente energetic, comparația a cinci sisteme constructive, tabelul de buget pe camere și capitolul despre ales constructorul. Plus accesul la calculatorul online BuildWise.'],
+['Ce primesc de fapt?','<b>Claritate.</b> Concret: un PDF de 60 de pagini, format A4, cu nouă capitole — harta procesului în 16 pași, verificările pentru teren, 50 de întrebări pentru temă, foi cu caroiaj de 1 m², patru planșe de mobilier la scară, principiile caselor eficiente energetic, comparația a cinci sisteme constructive, tabelul de buget pe camere și capitolul despre ales constructorul.'],
 ['Planificatorul este pentru tine dacă…','<ul><li>urmează să construiești prima casă;</li><li>încă îți cauți terenul;</li><li>ai terenul, dar nu știi cum să începi;</li><li>ai multe idei, dar încă nu formează o imagine coerentă;</li><li>construiești împreună cu partenerul și vreți să vă clarificați prioritățile;</li><li>vrei să înțelegi mai bine deciziile despre suprafață, orientare, eficiență și buget;</li><li>vrei să ajungi mai pregătit la arhitect.</li></ul>'],
 ['Nu este pentru tine dacă…','<ul><li>cauți un proiect de casă gata făcut;</li><li>vrei un deviz exact;</li><li>cauți soluții tehnice finale, fără proiectare;</li><li>ești deja în faza de proiect tehnic și ai autorizația;</li><li>te aștepți ca un PDF să înlocuiască arhitectul, inginerul structurist, studiul geotehnic sau proiectele de specialitate.</li></ul>'],
 ['Cum îl primesc?','Prin email, imediat după plată. Îl descarci și rămâne la tine.'],

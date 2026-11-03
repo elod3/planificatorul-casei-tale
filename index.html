@@ -1172,7 +1172,7 @@ function accord(){
 /* Paginile din caiet, afișate ca foi, nu în machete de dispozitiv.
    Toate sunt pagini duble din PDF, la aceeași mărime: [fișier, titlu, referință] */
 const PAGINI=[
- ['foaie-02','Important','Începutul caietului'],
+ ['foaie-02','Important',''],
  ['foaie-05','Harta simplificată a procesului','Capitolul 0 · p. 2–3'],
  ['foaie-08','Citește terenul prin 7 lentile esențiale','Capitolul 1 · p. 8–9'],
  ['foaie-11','50 de întrebări esențiale','Capitolul 2 · p. 14–15'],
@@ -1190,7 +1190,7 @@ function pagini(){
       '<img src="'+src+'.webp" srcset="'+src+'-1200.webp 1200w,'+src+'.webp 2400w" sizes="(max-width:920px) 100vw,880px" '+
       'width="2400" height="1698" alt="'+esc(p[1])+', pagină din Planificatorul Casei Tale" '+(k<2?'':'loading="lazy"')+'>'+
       '<span class="mag">Atinge pentru mărire</span></button>'+
-      '<figcaption class="pagecap"><b>'+esc(p[1])+'</b><span>'+esc(p[2])+'</span></figcaption></figure>';
+      '<figcaption class="pagecap"><b>'+esc(p[1])+'</b>'+(p[2]?'<span>'+esc(p[2])+'</span>':'')+'</figcaption></figure>';
     // clic pe foaie = mărire, dar nu la sfârșitul unei glisări
     $('button',s).addEventListener('click',()=>{ if(!mutat) openLb(src+'.webp',p[1],p[2]); });
     t.appendChild(s);

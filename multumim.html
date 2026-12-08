@@ -85,34 +85,34 @@
     <div class="pasi">
 
       <div class="pas">
-        <b>01</b>
+        <b data-nr>01</b>
         <div>
           <h2>Planificatorul e al tău</h2>
-          <p>Descărcarea pornește singură în câteva secunde. Dacă browserul o oprește, apasă
-            butonul. Salvează fișierul pe calculator sau pe telefon din prima, ca să îl ai la
-            îndemână și peste câteva luni.</p>
           <p><a class="btn btn-primary" href="#" data-download>Descarcă PDF-ul</a></p>
-          <p class="mic">Ai două descărcări. Același fișier îți vine și pe email, împreună cu
-            factura; dacă emailul nu apare în câteva minute, caută în Spam sau în Promoții.</p>
+          <p class="mic">Linkul are două descărcări. Îl primești și pe email, cu factura; dacă nu
+            apare, caută în Spam.</p>
+          <p class="mic keep" hidden>Linkul tău rămâne salvat în acest browser, așa că poți reveni
+            la pagina asta și descărca și mai târziu.</p>
         </div>
       </div>
 
-      <div class="pas">
-        <b>02</b>
+      <div class="pas" data-audit hidden>
+        <b data-nr>02</b>
         <div>
-          <h2>Intri în calculatorul online</h2>
-          <p>Accesul la calculatorul BuildWise vine odată cu Planificatorul. Acolo vezi cum îți
-            mișcă bugetul fiecare decizie: încă un dormitor, alt nivel de izolare, altă formulă
-            de execuție.</p>
+          <h2>Îți programezi auditul de 20 de minute</h2>
+          <p>Vezi împreună cu <b>arh. Alin George Ionescu</b> cum te poate ajuta pentru viitoarea
+            ta casă, prin educație și consultanță.</p>
           <div class="calc-box">
-            <p>Costul estimat pentru casa la cheie rămâne pe ecran și se actualizează la fiecare pas.</p>
-            <a href="https://calculator.inhabitstudio.ro/" target="_blank" rel="noopener">Deschide calculatorul</a>
+            <p>Alege-ți ziua și ora din calendarul lui acum, cât ai pagina deschisă.</p>
+            <a href="#" data-calendly target="_blank" rel="noopener">Alege ziua și ora</a>
           </div>
+          <p class="mic">Se deschide în altă filă, deci pagina asta rămâne deschisă, cu tot cu
+            descărcarea de mai sus. Linkul de programare îți vine și pe email.</p>
         </div>
       </div>
 
       <div class="pas">
-        <b>03</b>
+        <b data-nr>04</b>
         <div>
           <h2>De unde începi</h2>
           <p>Capitolele se parcurg pe rând, nu dintr-o ședință. Începe cu harta deciziilor din
@@ -130,9 +130,13 @@
       <p><strong>Ai o nelămurire?</strong> Scrie-ne la
         <a href="mailto:office@inhabitstudio.ro">office@inhabitstudio.ro</a> — despre fișier,
         despre factură sau despre un exercițiu care nu ți-e clar. Răspundem noi, autorii.</p>
-      <p>Iar dacă, după ce parcurgi Planificatorul, vrei să treci deciziile tale prin ochii unui
+      <p data-fara-campanie>Iar dacă, după ce parcurgi Planificatorul, vrei să treci deciziile tale prin ochii unui
         arhitect, poți <a href="https://inhabitstudio.ro/servicii-de-consultanta/#ProiectareCasa">rezerva
         o consultanță</a>. Nu e un pas obligatoriu; Planificatorul stă în picioare și singur.</p>
+      <p data-cu-campanie hidden>Cele 20 de minute cu arh. Alin Ionescu le programezi de la pasul de mai
+        sus. Dacă după discuție vrei să mergeți mai departe, există
+        <a href="https://inhabitstudio.ro/servicii-de-consultanta/#ProiectareCasa">consultațiile de o oră
+        și de o oră și jumătate</a>; nu sunt un pas obligatoriu, Planificatorul stă în picioare și singur.</p>
     </div>
 
     <figure class="final">
@@ -162,15 +166,51 @@
 
 <script>
 /* ═══════════════════════════════════════════════════════════════
+   CONFIG — schimbă doar aici
+   campanie: true  = se vede pasul cu auditul de 20 de minute
+             false = pagina redevine cea dinainte de campanie
+   ═══════════════════════════════════════════════════════════════ */
+var CONFIG = {
+  campanie: true,
+  calendly: 'https://calendly.com/office-inhabitstudio/audit-casa-ta-20min'
+};
+/* ═══════════════════════════════════════════════════════════════
    WooCommerce trimite aici după plată, cu datele comenzii în
    fragmentul de URL (după #). Fragmentul nu pleacă spre niciun
    server: nu ajunge în loguri, în referrer sau la Google Fonts.
    Format: #dl=<link descărcare>&nr=<număr comandă>
+
+   Linkul de descărcare are doar două folosiri, așa că:
+   · îl ținem în localStorage, ca omul să-l regăsească dacă se
+     întoarce pe pagină (de pildă după ce își programează auditul);
+   · nu mai pornim descărcarea singuri, într-un iframe ascuns, cum
+     se făcea înainte: vizualizatorul de PDF din Chrome cere fișierul
+     de două ori, adică exact cele două descărcări, iar butonul ar fi
+     rămas mort. Descarcă omul, când apasă.
    ═══════════════════════════════════════════════════════════════ */
 (function(){
+  var CHEIE = 'pct-comanda';
+
+  function citeste(){
+    try { return JSON.parse(localStorage.getItem(CHEIE) || 'null') || {}; }
+    catch (e) { return {}; }
+  }
+  function scrie(o){ try { localStorage.setItem(CHEIE, JSON.stringify(o)); } catch (e) {} }
+
   var p = new URLSearchParams(location.hash.slice(1));
   var dl = p.get('dl') || '';
   var nr = p.get('nr') || '';
+  var salvat = citeste();
+  var revenit = false;
+
+  if (dl) {
+    if (salvat.dl !== dl) salvat = { dl: dl, nr: nr };
+    scrie(salvat);
+  } else if (salvat.dl) {            /* a revenit pe pagină fără link în URL */
+    dl = salvat.dl;
+    nr = salvat.nr || '';
+    revenit = true;
+  }
 
   if (nr) {
     var st = document.getElementById('stare');
@@ -180,19 +220,35 @@
   var butoane = document.querySelectorAll('[data-download]');
   if (dl) {
     butoane.forEach(function(a){ a.href = dl; });
-    /* descărcarea pornește singură, într-un iframe ascuns, ca să nu mute omul de pe pagină */
-    setTimeout(function(){
-      var f = document.createElement('iframe');
-      f.style.display = 'none';
-      f.src = dl;
-      document.body.appendChild(f);
-    }, 2500);
+    var nota = document.querySelector('.keep');
+    if (nota && revenit) nota.hidden = false;
   } else {
     butoane.forEach(function(a){
       a.href = 'mailto:office@inhabitstudio.ro?subject=' + encodeURIComponent('Descărcare Planificatorul Casei Tale');
       a.textContent = 'Cere linkul pe email';
     });
   }
+
+  /* pasul cu auditul de 20 de minute */
+  var campanie = !!(CONFIG.campanie && CONFIG.calendly);
+  document.querySelectorAll('[data-cu-campanie]').forEach(function(e){ e.hidden = !campanie; });
+  document.querySelectorAll('[data-fara-campanie]').forEach(function(e){ e.hidden = campanie; });
+  if (campanie) {
+    var pas = document.querySelector('[data-audit]');
+    if (pas) pas.hidden = false;
+    var url = CONFIG.calendly + (nr ? (CONFIG.calendly.indexOf('?') < 0 ? '?' : '&') +
+      'a1=' + encodeURIComponent('Comanda ' + nr) : '');
+    document.querySelectorAll('[data-calendly]').forEach(function(a){ a.href = url; });
+  }
+
+  /* pașii se renumerotează singuri, ca să nu rămână goluri */
+  var i = 0;
+  document.querySelectorAll('.pas').forEach(function(pas){
+    if (pas.hidden) return;
+    i++;
+    var b = pas.querySelector('[data-nr]');
+    if (b) b.textContent = (i < 10 ? '0' : '') + i;
+  });
 
   /* linkul nu rămâne în bara de adrese după ce l-am folosit */
   if (location.hash && history.replaceState) {

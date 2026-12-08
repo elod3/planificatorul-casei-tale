@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="ro">
+<head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Audit de 20 de minute cu arh. Alin Ionescu, ca să vezi în ce etapă ești și cum te putem ajuta, plus Planificatorul Casei Tale: 60 de pagini de exerciții pentru viitoarea ta casă. 250 lei.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://planificator.inhabitstudio.ro/">
+<meta property="og:title" content="Audit 20 min + Planificator · arh. Alin Ionescu">
+<meta property="og:description" content="Douăzeci de minute cu arh. Alin Ionescu despre proiectul viitoarei tale case, plus Planificatorul Casei Tale. 250 lei.">
+<meta property="og:image" content="https://audit.inhabitstudio.ro/assets/img/og-audit.jpg">
+<meta property="og:url" content="https://audit.inhabitstudio.ro/">
+<meta property="og:type" content="website">
+<title>Audit 20 min + Planificator · arh. Alin Ionescu</title>
+<link rel="icon" type="image/png" href="https://planificator.inhabitstudio.ro/assets/img/buildwise-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   PLANIFICATORUL CASEI TALE — pagină de vânzare / Inhabit Studio
+   Config (data lansării, link plată) în capul blocului <script>.
+   ══════════════════════════════════════════════════════════════ */
+
+:root{
+  --paper:#F4F0E5; --paper-2:#FBF9F3; --paper-3:#EBE5D7; --ink-block:#17161C;
+  --ink:#16151B; --ink-2:#5C574F; --ink-3:#968E82;
+  --peach:#F2C9AC; --peach-soft:#FBEADC; --brand:#F2C9AC; --brand-deep:#D9A57A;
+  --red:#E03A1C; --red-2:#B82C11; --red-glow:224,58,28;
+  --line:#DED6C6; --line-2:#E9E2D4; --draw:rgba(22,21,27,.17); --draw-2:rgba(22,21,27,.085);
+  --amber:#F5D48A; --amber-l:#D9A21B; --green:#CFE6B8; --green-l:#63A03F; --blue:#C7DFF5; --blue-l:#3B84C7;
+  --r-lg:24px; --r-md:16px; --r-sm:10px; --r-pill:999px;
+  --sh:0 1px 2px rgba(22,21,27,.04), 0 18px 40px -28px rgba(22,21,27,.4);
+  --maxw:1080px; --gut:clamp(1.1rem,3.6vw,3.4rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-size:18px;line-height:1.6;overflow-x:hidden;
+  font-family:Poppins,sans-serif;-webkit-font-smoothing:antialiased;
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--draw-2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--draw-2) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:6px}
+
+h1,h2,h3{font-family:Poppins,sans-serif;margin:0;font-weight:700;
+  line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.8vw,2.7rem)}
+h3{font-size:clamp(1.1rem,2vw,1.32rem);font-weight:700;line-height:1.16;letter-spacing:-.018em;
+  }
+
+/* linii de titlu care urcă din mască */
+.js .ln-m{display:block;overflow:hidden}
+.js .ln-i{display:block;transform:translateY(110%);opacity:0;
+  transition:transform .85s cubic-bezier(.16,.86,.24,1),opacity .5s ease}
+.js .in .ln-i,.js .ln-m.in .ln-i{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.js .ln-i{transform:none!important;opacity:1!important}}
+p{margin:0 0 .9em;text-wrap:pretty}p:last-child{margin-bottom:0}
+.lede,.rev q,.acc .body,.faq .a,.incl span,.person p{text-wrap:pretty}
+
+.eyebrow{font-family:Poppins,sans-serif;font-size:.66rem;font-weight:500;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);margin:0 0 1.1rem;
+  display:inline-flex;align-items:center;gap:.65rem}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--red)}
+.lede{font-size:clamp(1.02rem,1.5vw,1.16rem);color:var(--ink-2);max-width:56ch}
+.mono{font-family:Poppins,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:100%;max-width:calc(var(--maxw) + 2*var(--gut));padding-inline:var(--gut);
+  margin-inline:auto;position:relative;z-index:2}
+
+/* ---------- scroll "plimbare" ---------- */
+.sec{padding-block:clamp(2rem,3.4vw,3.1rem);position:relative}
+.stage{will-change:transform,opacity}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sk{position:absolute;color:var(--draw)}
+.sk path,.sk rect,.sk circle,.sk line,.sk polyline{fill:none;stroke:currentColor;stroke-width:1;
+  vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.sk .fine{stroke-width:.6;color:var(--draw-2)}
+.sk .hatch{stroke-width:.55;opacity:.55}
+.sk text{fill:currentColor;font-family:Poppins,sans-serif;font-size:9px;letter-spacing:.08em;stroke:none}
+.js .sk [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.3,1)}
+.js .sk.in [pathLength]{stroke-dashoffset:0}
+.js .sk text{opacity:0;transition:opacity .6s ease .8s}
+.js .sk.in text{opacity:1}
+
+/* ---------- marcaj de secțiune ---------- */
+.mark{position:absolute;right:2%;top:-.28em;z-index:0;pointer-events:none;
+  font-family:Poppins,sans-serif;font-weight:800;
+  font-size:clamp(7rem,17vw,15rem);line-height:.8;color:var(--brand);opacity:.5;
+  letter-spacing:-.01em;}
+@media (max-width:760px){.mark{font-size:9rem;right:0;opacity:.35}}
+.corner{position:absolute;width:13px;height:13px;pointer-events:none;opacity:.55}
+.corner::before,.corner::after{content:"";position:absolute;background:var(--brand-deep)}
+.corner::before{left:0;top:0;width:100%;height:1px}
+.corner::after{left:0;top:0;width:1px;height:100%}
+.vcard,.pf,.rev,.price-card{position:relative}
+.vcard>.corner,.pf>.corner,.rev>.corner,.price-card>.corner{top:7px;left:7px}
+
+.note{font-size:.8rem;color:var(--ink-3);margin:0;line-height:1.45}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(22px) scale(.985);
+  transition:opacity .5s cubic-bezier(.22,.9,.3,1),transform .58s cubic-bezier(.18,.9,.25,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1!important;transform:none!important;transition:none}
+  .js .sk [pathLength]{stroke-dashoffset:0}
+  .js .sk text{opacity:1}
+  #cross{display:none!important}
+}
+
+/* ---------- cursor: plus mic cu coordonate ---------- */
+#cross{position:fixed;inset:0;z-index:130;pointer-events:none;display:none;opacity:0;transition:opacity .25s}
+@media (hover:hover) and (pointer:fine){#cross{display:block}}
+#cross.on{opacity:1}
+html.nocur,html.nocur *{cursor:none!important}
+#cross .cu{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);
+  transition:width .22s cubic-bezier(.3,1.4,.4,1),height .22s cubic-bezier(.3,1.4,.4,1)}
+#cross .cu::before,#cross .cu::after{content:"";position:absolute;background:var(--red);
+  transition:opacity .18s ease,transform .18s ease}
+#cross .cu::before{left:50%;top:0;bottom:0;width:1.5px;margin-left:-.75px}
+#cross .cu::after{top:50%;left:0;right:0;height:1.5px;margin-top:-.75px}
+#cross .ring{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%) scale(.4);
+  border:1.5px solid var(--red);border-radius:50%;opacity:0;
+  transition:transform .28s cubic-bezier(.3,1.5,.4,1),opacity .2s ease}
+#cross.hit .cu::before,#cross.hit .cu::after{opacity:0}
+#cross.hit .ring{opacity:1;transform:translate(-50%,-50%) scale(2.1)}
+#cross.over .cu{width:22px;height:22px}
+#cross .tag{position:absolute;transform:translate(13px,11px);font-family:Poppins,sans-serif;
+  font-size:9.5px;letter-spacing:.09em;color:var(--ink-2);white-space:nowrap;
+  background:color-mix(in srgb,var(--paper) 82%,transparent);padding:.12rem .3rem;border-radius:4px}
+#cross .tag b{color:var(--red);font-weight:500}
+#cross .dim{position:absolute;height:1px;background:var(--red);opacity:.8}
+#cross .dim::before,#cross .dim::after{content:"";position:absolute;top:-4px;width:1px;height:9px;background:var(--red)}
+#cross .dim::before{left:0}#cross .dim::after{right:0}
+#cross .dimtx{position:absolute;transform:translate(-50%,-135%);font-family:Poppins,sans-serif;
+  font-size:9.5px;color:var(--red);letter-spacing:.08em;background:var(--paper);padding:0 .3rem;border-radius:4px}
+
+/* ---------- ridicare la hover ---------- */
+.lift{transition:transform .32s cubic-bezier(.2,.8,.25,1),box-shadow .32s ease,border-color .25s ease}
+@media (hover:hover){.lift:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(22,21,27,.05),0 22px 44px -22px rgba(22,21,27,.45);border-color:var(--ink-3)}}
+.lift[open]:hover{transform:none}
+@media (prefers-reduced-motion:reduce){.lift:hover{transform:none}}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:90;padding-top:.7rem}
+header .inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-pill);
+  padding:.5rem .5rem .5rem 1.3rem;box-shadow:var(--sh)}
+.brand{font-family:Poppins,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.2em;
+  text-transform:uppercase;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:.55rem}
+.brand img{width:30px;height:30px;margin:-4px 0}
+.brand em{font-style:normal;color:var(--red)}
+.hbtn{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink-block);color:#fff;
+  padding:.62rem 1.15rem;border-radius:var(--r-pill);text-decoration:none;font-weight:600;font-size:.88rem;
+  transition:.2s}
+.hbtn s{opacity:.5;font-family:Poppins,sans-serif;font-size:.8em}
+.hbtn:hover{background:var(--red);box-shadow:0 0 0 4px rgba(var(--red-glow),.18)}
+@media (max-width:560px){.hbtn s{display:none}header .inner{padding-left:1rem}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.8rem;
+  border-radius:var(--r-pill);text-decoration:none;font-weight:600;transition:.22s;border:1.5px solid transparent}
+.btn-primary{background:var(--red);color:#fff;position:relative;
+  box-shadow:0 0 24px rgba(var(--red-glow),.5),0 0 60px rgba(var(--red-glow),.28),0 10px 26px -12px rgba(var(--red-glow),.9);
+  animation:btnglow 3.4s ease-in-out infinite}
+@keyframes btnglow{
+  0%,100%{box-shadow:0 0 20px rgba(var(--red-glow),.42),0 0 52px rgba(var(--red-glow),.22),0 10px 26px -12px rgba(var(--red-glow),.85)}
+  50%{box-shadow:0 0 34px rgba(var(--red-glow),.62),0 0 86px rgba(var(--red-glow),.36),0 12px 30px -12px rgba(var(--red-glow),.95)}}
+.btn-primary:hover{background:var(--red-2);animation:none;transform:translateY(-2px);
+  box-shadow:0 0 0 6px rgba(var(--red-glow),.16),0 0 40px rgba(var(--red-glow),.7),0 16px 38px -12px rgba(var(--red-glow),1)}
+@media (prefers-reduced-motion:reduce){.btn-primary{animation:none}.btn-primary:hover{transform:none}}
+.btn-ghost{border-color:var(--line);background:var(--paper-2)}
+.btn-ghost:hover{border-color:var(--ink)}
+
+/* ---------- hero ---------- */
+#hero{padding-top:clamp(2.5rem,6vw,4.5rem)}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(1rem,2vw,1.9rem);align-items:center}
+@media (max-width:920px){.hero-grid{grid-template-columns:1fr;gap:2.6rem}}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);letter-spacing:-.01em;line-height:1.02}
+h1 .k{display:block;font-family:Poppins,sans-serif;font-size:.19em;font-weight:500;letter-spacing:.3em;
+  color:var(--ink-3);margin-bottom:1.1em;text-transform:uppercase}
+h1 .ch{display:inline-block}
+h1 .w{display:inline-block;white-space:nowrap}
+.hero-tag{margin-top:.9rem;font-family:Poppins,sans-serif;font-weight:500;
+  font-size:clamp(1.2rem,2.6vw,1.75rem);line-height:1.2;letter-spacing:-.01em;color:var(--ink-2)}
+.hero-autori{margin-top:.9rem;font-family:Poppins,sans-serif;font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);text-wrap:balance}
+@media (max-width:520px){.hero-autori{font-size:.6rem;letter-spacing:.08em}}
+.hero-sub{margin-top:1.5rem;font-size:clamp(1.05rem,1.7vw,1.24rem);color:var(--ink-2);max-width:44ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.1rem;align-items:center}
+.tick{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.5rem;font-family:Poppins,sans-serif;
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.tick span{display:flex;align-items:center;gap:.45rem}
+.tick span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
+
+/* ---------- macheta caietului ---------- */
+.bookstage{position:relative;display:grid;place-items:center;padding:2.4rem 0 3rem;perspective:1400px}
+.bookstage .circle{position:absolute;inset:0;margin:auto;width:min(86%,400px);height:min(86%,400px);
+  border-radius:50%;background:var(--brand);z-index:0;will-change:transform}
+.book{position:relative;z-index:1;width:min(88%,340px);aspect-ratio:1/1.414;
+  transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);
+  filter:drop-shadow(0 30px 46px rgba(22,21,27,.28)) drop-shadow(0 6px 10px rgba(22,21,27,.12))}
+/* carte subțire 3D: copertă, cotor, spate */
+.b3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(24deg) rotateX(3deg)}
+.b3>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.b-front{object-fit:cover;border-radius:0;transform:translateZ(8px)}
+.b-hinge{transform:translateZ(8.5px);border-radius:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,255,255,.28) 2.5%,rgba(0,0,0,.08) 4.5%,transparent 8%,
+    transparent 70%,rgba(255,255,255,.12) 88%,transparent)}
+.b-spine{width:16px!important;left:-8px!important;transform:rotateY(-90deg);
+  background:linear-gradient(90deg,#e6e2da,#fff 40%,#fbfaf8 78%,#dcd7cd);border-radius:0}
+.b-back{background:#f4f2ed;transform:rotateY(180deg) translateZ(8px);border-radius:0}
+.book-chip{position:absolute;left:50%;bottom:.4rem;transform:translateX(-50%);z-index:2;
+  background:var(--ink-block);color:#fff;font-family:Poppins,sans-serif;font-size:.58rem;
+  letter-spacing:.18em;text-transform:uppercase;padding:.42rem .85rem;border-radius:var(--r-pill);
+  white-space:nowrap;max-width:100%}
+@media (max-width:560px){.book-chip{white-space:normal;text-align:center;line-height:1.5;
+  letter-spacing:.1em;max-width:min(100%,20rem)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-11px) rotate(.5deg)}}
+.book.float{animation:floaty 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.book.float{animation:none}}
+
+/* desenele și prețul nu au voie să lărgească pagina pe telefon */
+.sec{overflow-x:clip}
+
+/* ---------- bandă rulantă ---------- */
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:.7rem 0;margin-top:2.2rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker ul{display:flex;gap:2.4rem;list-style:none;margin:0;padding:0;width:max-content;
+  animation:slide 46s linear infinite}
+.ticker li{font-family:Poppins,sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-2);white-space:nowrap;display:flex;align-items:center;gap:2.4rem}
+.ticker li::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--brand-deep)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker ul{animation:none}}
+
+/* ---------- value ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+@media (max-width:880px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.7rem 1.5rem;
+  display:flex;flex-direction:column;gap:.5rem;position:relative;overflow:hidden}
+.vcard .p{font-family:Poppins,sans-serif;font-weight:800;font-size:2.3rem;line-height:1;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums}
+.vcard .k{font-family:Poppins,sans-serif;font-size:.63rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3)}
+.vcard p{font-size:.93rem;color:var(--ink-2);margin:0}
+.vcard.hot{border-color:var(--red);background:var(--paper-2)}
+.vcard.hot .p{color:var(--red);text-shadow:0 0 34px rgba(var(--red-glow),.5)}
+.vcard.hot::before{content:"";position:absolute;inset:-60% -20% auto -20%;height:180%;z-index:0;
+  background:radial-gradient(closest-side,rgba(var(--red-glow),.16),transparent 70%);pointer-events:none}
+.vcard>*{position:relative;z-index:1}
+
+/* ---------- acordeoane ---------- */
+.acc{display:grid;gap:.55rem;margin-top:2.2rem;align-items:start}
+@media (min-width:860px){.acc{grid-template-columns:1fr 1fr}}
+.acc details{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-md);
+  overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.acc details[open]{border-color:var(--ink-3);box-shadow:var(--sh)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.5rem 1fr 1.6rem;
+  align-items:baseline;gap:.9rem;padding:1.05rem 1.2rem}
+.acc summary::-webkit-details-marker{display:none}
+.acc .no{font-family:Poppins,sans-serif;font-size:.7rem;color:var(--red);letter-spacing:.06em}
+.acc .ti{display:block}
+.acc .ti b{font-family:Poppins,sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:-.01em;display:block}
+.acc .ti i{font-style:normal;font-size:.9rem;color:var(--ink-2);display:block;margin-top:.15rem}
+.acc .ar{width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--line);display:grid;
+  place-content:center;justify-self:end;align-self:center;transition:.25s;font-size:.6rem;color:var(--ink-2)}
+.acc details[open] .ar{transform:rotate(180deg);background:var(--red);border-color:var(--red);color:#fff}
+.acc .body{padding:0 1.2rem 1.3rem calc(2.5rem + 2.1rem);color:var(--ink-2);font-size:.96rem;max-width:74ch}
+@media (max-width:640px){.acc .body{padding-left:1.2rem}.acc summary{grid-template-columns:2.2rem 1fr 1.6rem;gap:.7rem}}
+.acc .body ul{margin:.6rem 0 0;padding-left:1.1rem}
+.acc .body li{margin-bottom:.3rem}
+
+/* ---------- pagini din caiet, una pe rând ---------- */
+.pagestage{position:relative;margin-top:2rem}
+/* săgețile stau de o parte și de alta a caietului, la mijlocul foii */
+.pgarrow{position:absolute;top:calc(50% - 1.4rem);z-index:5;width:56px;height:56px;border-radius:50%;
+  background:var(--ink-block);color:#fff;display:grid;place-content:center;
+  box-shadow:0 10px 26px -10px rgba(22,21,27,.6);transition:transform .2s,background .2s}
+.pgarrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pgarrow:hover{background:var(--red);transform:scale(1.07)}
+.pgarrow.prev{left:0}.pgarrow.next{right:0}
+@media (max-width:820px){.pgarrow{width:44px;height:44px;opacity:.92}
+  .pgarrow svg{width:20px;height:20px}
+  .pgarrow.prev{left:calc(var(--gut) * -1 + .35rem)}.pgarrow.next{right:calc(var(--gut) * -1 + .35rem)}}
+.pagewrap{overflow:hidden;touch-action:pan-y;perspective:1800px;
+  cursor:grab;-webkit-user-select:none;user-select:none}
+.pagewrap:active{cursor:grabbing}
+.pagetrack{display:flex;will-change:transform;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.22,.9,.24,1),height .45s cubic-bezier(.3,.8,.3,1)}
+.pageslide{flex:0 0 100%;min-width:0;padding:1.2rem .2rem 0;align-self:flex-start;
+  opacity:.25;transform:scale(.9) rotateY(9deg);transform-origin:center left;
+  transition:opacity .6s ease,transform .62s cubic-bezier(.22,.9,.24,1)}
+.pageslide.on{opacity:1;transform:none}
+.sheet img{pointer-events:none}
+.pageslide figure{margin:0}
+/* pe telefon paginile ies din marginile secțiunii, pe toată lățimea ecranului.
+   .wrap are width:min(100% - 2.2rem,...), deci -1.1rem de fiecare parte îi anulează
+   exact rama — spre deosebire de 100vw, care mai adaugă și bara de scroll */
+@media (max-width:820px){
+  .pagewrap{margin-inline:calc(var(--gut) * -1)}
+  .pageslide{padding:1.2rem .5rem 0}
+}
+/* foaia: hârtie albă, nu ramă de dispozitiv */
+.sheet{position:relative;width:100%;max-width:880px;margin:0 auto;padding:0;background:#fff;
+  border:1px solid var(--line);border-radius:2px;overflow:hidden;cursor:zoom-in;display:block;
+  box-shadow:0 26px 44px -20px rgba(22,21,27,.34),0 3px 9px rgba(22,21,27,.09)}
+.sheet img{width:100%;height:auto;display:block}
+/* cotorul, doar la paginile duble */
+.sheet.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:40px;
+  transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,
+    transparent,rgba(22,21,27,.10) 38%,rgba(22,21,27,.16) 50%,rgba(22,21,27,.10) 62%,transparent)}
+.sheet .mag{position:absolute;right:.65rem;bottom:.65rem;z-index:2;display:flex;align-items:center;gap:.4rem;
+  background:var(--ink-block);color:#fff;font-family:Poppins,sans-serif;font-size:.56rem;
+  letter-spacing:.16em;text-transform:uppercase;padding:.4rem .7rem;border-radius:var(--r-pill);
+  opacity:.85;pointer-events:none}
+.pagecap{font-family:Poppins,sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:1.3rem;display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;text-align:center}
+.pagecap b{color:var(--ink);font-weight:500}
+
+/* telefonul din hero, cu clipul */
+.vphone{padding:3px;border-radius:15.5%/7.2%;
+  background:linear-gradient(135deg,#a7a29b 0%,#e6e2db 14%,#8a867f 30%,#cfcbc4 52%,#77736d 74%,#d9d5ce 90%,#9a968f 100%);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 0 0 1.5px rgba(0,0,0,.18)}
+.vphone::before{content:"";position:absolute;left:-2.5px;top:17%;width:3px;height:27%;
+  border-radius:2px 0 0 2px;background:linear-gradient(180deg,
+    #8e8a84 0 16.5%,transparent 16.5% 28%,#8e8a84 28% 57%,transparent 57% 65%,#8e8a84 65% 94%,transparent 94%)}
+.vphone::after{content:"";position:absolute;right:-2.5px;top:29%;width:3px;height:12%;
+  border-radius:0 2px 2px 0;background:linear-gradient(90deg,#7d7973,#a9a59e)}
+.vphone .bez{background:#050506;border-radius:14%/6.6%;padding:3.6%;position:relative;
+  box-shadow:inset 0 0 0 1.5px #1d1d20}
+.vphone .bez::before{content:"";position:absolute;top:3.1%;left:50%;transform:translateX(-50%);
+  z-index:3;width:31%;height:4.1%;border-radius:99px;
+  background:radial-gradient(circle at 82% 50%,#2a3a52 0,#0d121a 2.5px,#000 4.5px)}
+.vphone .scr{aspect-ratio:9/19.5;border-radius:11.5%/5.3%}
+
+.dots{display:flex;gap:.45rem;justify-content:center;margin-top:1.4rem}
+.dots button{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.25s;padding:0}
+.dots button.on{background:var(--red);width:26px;border-radius:99px}
+.dots button:hover{background:var(--brand-deep)}
+
+/* ---------- autori ---------- */
+.aut{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.2rem}
+@media (max-width:820px){.aut{grid-template-columns:1fr}}
+.person{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.3rem;
+  display:grid;grid-template-columns:88px 1fr;gap:1.2rem;align-items:start}
+@media (max-width:420px){.person{grid-template-columns:1fr}}
+.person img{width:88px;border-radius:50%}
+.person .role{font-family:Poppins,sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:.35rem}
+.person p{font-size:.85rem;line-height:1.5;color:var(--ink-2);margin-top:.5rem}
+.person .motto{font-family:Poppins,sans-serif;font-weight:600;font-size:.92rem;line-height:1.3;
+  color:var(--ink);border-left:2px solid var(--red);padding-left:.8rem;margin-top:.9rem}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+@media (max-width:760px){.proof{grid-template-columns:1fr}}
+.pf{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.4rem}
+.pf b{font-family:Poppins,sans-serif;font-weight:800;font-size:1.5rem;display:block;letter-spacing:-.01em}
+.pf span{font-size:.88rem;color:var(--ink-2);display:block;margin-top:.35rem}
+
+/* ---------- recenzii ---------- */
+.rating{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1.2rem}
+.stars{display:inline-flex;gap:.14rem;color:var(--red)}
+.stars svg{width:15px;height:15px;fill:currentColor}
+.rating .n{font-family:Poppins,sans-serif;font-size:.7rem;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+/* recenziile curg într-o singură linie; se opresc sub mouse */
+.revmarq{margin-top:1.7rem;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+@media (max-width:820px){.revmarq{margin-inline:calc(var(--gut) * -1);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
+.revs{display:flex;width:max-content;padding:.4rem 0;
+  animation:revcurge 60s linear infinite;will-change:transform}
+@media (hover:hover){.revmarq:hover .revs{animation-play-state:paused}}
+.revmarq:focus-within .revs{animation-play-state:paused}
+@keyframes revcurge{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+/* banda curge și cu „reduce motion” pornit: e lentă și se oprește la atingere */
+.revmarq:active .revs{animation-play-state:paused}
+/* lățime pe card, nu doar flex-basis: Safari și Firefox calculează max-content-ul benzii
+   din textul pe un singur rând, iar -50% ar duce banda în gol */
+.rev{flex:none;width:min(86vw,370px);margin-right:.9rem;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:1.35rem 1.3rem;
+  display:flex;flex-direction:column;gap:.75rem;white-space:normal}
+.rev q{quotes:none;font-size:.95rem;line-height:1.5;color:var(--ink);flex:1}
+.rev .who{display:flex;align-items:center;gap:.65rem;padding-top:.2rem;border-top:1px solid var(--line-2)}
+.rev .av{width:30px;height:30px;border-radius:50%;background:var(--peach-soft);border:1px solid var(--line);
+  display:grid;place-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:.75rem;
+  color:var(--ink-2);flex:none;margin-top:.6rem}
+.rev .who div{margin-top:.6rem}
+.rev .who b{display:block;font-size:.86rem;font-weight:600}
+.rev .who span:not(.av){display:block;font-family:Poppins,sans-serif;font-size:.6rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin-top:.1rem}
+.demo{display:inline-flex;align-items:center;gap:.5rem;background:var(--peach-soft);color:var(--ink-2);
+  border:1px dashed var(--red);border-radius:var(--r-pill);padding:.35rem .9rem;
+  font-family:Poppins,sans-serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;margin-top:1.2rem}
+
+/* ---------- descriere vis + clip ---------- */
+.vis-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media (max-width:880px){.vis-grid{grid-template-columns:1fr}}
+.vis-q{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.9rem}
+.vis-q li{font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(1.1rem,2vw,1.4rem);
+  line-height:1.25;letter-spacing:-.015em;padding-left:1.3rem;position:relative}
+.vis-q li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.vis-cta{margin-top:1.8rem;font-size:clamp(1.05rem,1.7vw,1.2rem);color:var(--ink-2)}
+.vis-cta b{color:var(--ink)}
+.vis-tools{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.72rem}
+.vis-tools li{position:relative;padding-left:1.1rem;font-size:.98rem;line-height:1.5;color:var(--ink-2)}
+.vis-tools li b{color:var(--ink);font-weight:600}
+.vis-tools li::before{content:"";position:absolute;left:0;top:.62em;bottom:.3em;width:2px;
+  border-radius:2px;background:var(--brand-deep);opacity:.55}
+.vphone{justify-self:center;width:min(78%,300px);position:relative;filter:drop-shadow(0 26px 40px rgba(22,21,27,.28))}
+.vphone .scr{position:relative;overflow:hidden;background:#000}
+.vphone video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.vplay{position:absolute;inset:0;display:grid;place-content:center;z-index:2;
+  background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35))}
+.vplay i{width:74px;height:74px;border-radius:50%;background:var(--red);display:grid;place-content:center;
+  box-shadow:0 0 0 10px rgba(var(--red-glow),.22),0 0 40px rgba(var(--red-glow),.6);transition:transform .25s}
+.vplay i::after{content:"";margin-left:6px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.vplay:hover i{transform:scale(1.08)}
+.vplay[hidden]{display:none}
+
+/* ---------- buget ---------- */
+.bud-goal{font-size:clamp(1.1rem,1.7vw,1.3rem);color:var(--ink-2);max-width:60ch;margin-top:1.3rem}
+.bud-intro{margin-top:1.1rem;max-width:62ch}
+.bud-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);margin-top:2rem;align-items:start}
+.bud-grid>div>:first-child{margin-top:0}
+.bud-grid .lede{margin-bottom:1.1em}
+.bud-card{background:var(--ink-block);color:#fff;border-radius:var(--r-lg);padding:1.5rem 1.6rem;margin-top:0}
+.bud-card b{display:block;font-family:Poppins,sans-serif;font-size:clamp(1.15rem,1.9vw,1.4rem);
+  line-height:1.2;letter-spacing:-.015em;color:var(--peach);margin-bottom:.8rem}
+.bud-grid .bud-card p{color:rgba(255,255,255,.82);margin:0}
+.bud-grid .bud-card p strong{color:#fff}
+.bud-q{margin:2.2rem 0 0;padding:0 0 0 1.2rem;border-left:2px solid var(--red);max-width:62ch;
+  font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(1.05rem,1.8vw,1.28rem);
+  line-height:1.35;letter-spacing:-.012em;color:var(--ink)}
+@media (max-width:880px){.bud-grid{grid-template-columns:1fr}}
+.bud-grid p{color:var(--ink-2)}
+.bud-grid p strong{color:var(--ink)}
+/* planșele de mobilier: bandă cu glisare stânga-dreapta */
+.shots{display:flex;gap:.8rem;margin-top:1.8rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:.9rem;scrollbar-width:thin;scrollbar-color:var(--brand-deep) transparent;
+  overscroll-behavior-x:contain}
+.shots::-webkit-scrollbar{height:4px}
+.shots::-webkit-scrollbar-thumb{background:var(--brand-deep);border-radius:4px}
+.shots::-webkit-scrollbar-track{background:transparent}
+.shots figure{flex:0 0 min(84%,430px);scroll-snap-align:center;margin:0;background:#fff;
+  border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+@media (min-width:761px){.shots figure{flex-basis:min(46%,430px)}}
+.shots .pic{display:block;position:relative;overflow:hidden}
+.shots img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+/* primul rând rămâne descoperit, restul se estompează */
+.shots .pic::after{content:"";position:absolute;left:0;right:0;top:32%;bottom:0;pointer-events:none;
+  backdrop-filter:blur(6px) saturate(.88);-webkit-backdrop-filter:blur(6px) saturate(.88);
+  mask-image:linear-gradient(180deg,transparent,#000 26%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);
+  background:linear-gradient(180deg,transparent,rgba(250,248,244,.42))}
+.shots figcaption{font-family:Poppins,sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);padding:.6rem .8rem;background:var(--paper-2);border-top:1px solid var(--line)}
+
+/* ---------- hartă ---------- */
+.map-grid{display:grid;grid-template-columns:1fr .9fr;gap:clamp(1.8rem,4vw,3.4rem);margin-top:1.8rem;align-items:start}
+@media (max-width:880px){.map-grid{grid-template-columns:1fr}}
+.map-btn{margin-top:.4rem}
+.map-dark{background:var(--ink-block);color:rgba(255,255,255,.8);border-radius:var(--r-lg);
+  padding:1.5rem 1.6rem;margin-top:1.8rem}
+.map-dark p{margin:0}
+.map-grid .map-dark .strong{font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(1.1rem,1.9vw,1.35rem);
+  line-height:1.3;letter-spacing:-.015em;color:var(--peach);margin-bottom:.7rem}
+#capitole{scroll-margin-top:90px}
+.map-img{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:.8rem;
+  box-shadow:var(--sh);cursor:zoom-in}
+.map-img img{border-radius:var(--r-sm)}
+.open-ch{font-family:Poppins,sans-serif;font-weight:700;font-size:1.15rem;margin-top:2.4rem}
+.mid-cta{margin-top:2.6rem;display:flex;justify-content:center}
+.mid-cta .btn{flex-direction:column;gap:.15rem;text-align:center;padding:1.05rem 2.2rem;line-height:1.25}
+.mid-cta .btn span{font-weight:500;opacity:.9;font-size:.92em}
+
+/* ---------- lightbox ---------- */
+#lightbox{position:fixed;inset:0;z-index:150;background:rgba(12,11,15,.86);display:none;place-items:center;
+  padding:1.2rem;cursor:zoom-out}
+#lightbox.on{display:grid}
+#lightbox>div{max-width:min(1200px,100%);max-height:100%;display:grid;gap:.6rem;justify-items:center}
+#lightbox .lbview{max-height:84vh;overflow:hidden;border-radius:8px;touch-action:none}
+#lightbox img{max-height:84vh;max-width:100%;width:auto;background:#fff;display:block;
+  transform-origin:0 0;will-change:transform;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+#lightbox.zoomed{cursor:grab}
+#lightbox.zoomed img{transition:none}
+#lightbox.panning{cursor:grabbing}
+#lightbox .cap{color:#fff;font-family:Poppins,sans-serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- preț ---------- */
+#pret .stage{position:relative}
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.4rem}
+@media (max-width:880px){.price-wrap{grid-template-columns:1fr}}
+.price-card{position:relative;display:flex;flex-direction:column;justify-content:center;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:2.2rem 1.9rem;overflow:visible;text-align:center}
+.price-card::before{content:"";position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);
+  width:min(120%,520px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(var(--red-glow),.28),transparent 70%);
+  filter:blur(24px);animation:breathe 5.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.price-card::before{animation:none}}
+.price-card>*{position:relative;z-index:1}
+.price-now{display:flex;align-items:baseline;justify-content:center;gap:.9rem;flex-wrap:wrap;
+  margin:1.6rem 0 2.2rem}
+.price-now .big{font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(3.1rem,8.4vw,4.4rem);
+  line-height:.9;letter-spacing:-.01em;color:var(--red);font-variant-numeric:tabular-nums;
+  text-shadow:0 0 52px rgba(var(--red-glow),.5),0 0 16px rgba(var(--red-glow),.3)}
+.price-card .btn{width:100%}
+.pnote{font-family:Poppins,sans-serif;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:.9rem}
+.price-lead{font-family:Poppins,sans-serif;font-weight:600;
+  font-size:clamp(1rem,1.7vw,1.15rem);line-height:1.45;color:var(--ink);margin-bottom:.4rem}
+.keeps{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.9rem 1.7rem}
+.keeps-h{font-family:Poppins,sans-serif;font-weight:700;
+  font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.3;color:var(--ink)}
+.keeps-h span{font-weight:500;color:var(--ink-2)}
+.keeps ul{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.6rem}
+.keeps li{position:relative;padding-left:1.35rem;font-size:.96rem;line-height:1.5;color:var(--ink-2)}
+.keeps li::before{content:"";position:absolute;left:.15rem;top:.62em;width:6px;height:6px;
+  border-radius:50%;background:var(--red)}
+.keeps-end{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line);
+  font-size:.94rem;line-height:1.55;color:var(--ink-2)}
+.keeps-end em{color:var(--ink-3)}
+.incl{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.9rem 1.7rem;
+  list-style:none;margin:0;display:grid;gap:.85rem;align-content:start}
+.incl li{display:grid;grid-template-columns:3.6rem 1fr;gap:.9rem;align-items:baseline;font-size:.96rem;
+  padding-bottom:.85rem;border-bottom:1px solid var(--line-2)}
+.incl li:last-child{border:none;padding-bottom:0}
+.incl b{font-family:Poppins,sans-serif;font-size:.72rem;color:var(--red);letter-spacing:.05em}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:2.2rem;display:grid;gap:.5rem;align-items:start}
+@media (min-width:860px){.faq{grid-template-columns:1fr 1fr}}
+.faq details{border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper-2);overflow:hidden}
+.faq details[open]{border-color:var(--ink-3)}
+.faq summary{list-style:none;cursor:pointer;padding:1.1rem 3.2rem 1.1rem 1.3rem;position:relative;
+  font-family:Poppins,sans-serif;font-weight:700;font-size:1rem;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:1.1rem;top:1.15rem;width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--line);background:
+    linear-gradient(var(--ink),var(--ink)) center/11px 1.5px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) center/1.5px 11px no-repeat;transition:.25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:
+    linear-gradient(#fff,#fff) center/11px 1.5px no-repeat,
+    linear-gradient(#fff,#fff) center/1.5px 11px no-repeat,var(--red);border-color:var(--red)}
+.faq .a ul{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.5rem}
+.faq .a li{position:relative;padding-left:1.25rem}
+.faq .a li::before{content:"";position:absolute;left:.1rem;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--red)}
+.faq .a{padding:0 3.2rem 1.3rem 1.3rem;color:var(--ink-2);font-size:.96rem;max-width:76ch}
+
+/* ---------- footer ---------- */
+.seller{font-variant-numeric:tabular-nums;line-height:1.75}
+.todo{color:var(--red);border-bottom:1px dashed currentColor}
+.sal{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.2rem}
+.salimg{display:inline-block;line-height:0}.salimg img{width:201px;height:50px}
+.salbtn{display:flex;align-items:center;gap:.7rem;text-decoration:none;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:.65rem .9rem;transition:border-color .2s,background .2s}
+.salbtn:hover{border-color:var(--brand-deep);background:var(--paper-3)}
+.salbtn b{font-family:Poppins,sans-serif;font-weight:800;font-size:.9rem;letter-spacing:-.01em;
+  color:var(--ink);line-height:1}
+.salbtn span{font-family:Poppins,sans-serif;font-size:.53rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);line-height:1.5}
+footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9rem;color:var(--ink-2);position:relative;z-index:2}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8rem}
+@media (max-width:880px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.foot{grid-template-columns:1fr}}
+.fine{font-size:.76rem;color:var(--ink-3);max-width:70ch;margin-top:1.6rem}
+
+/* ═══════════ campanie: heroul „Audit 20 min + Planificator” ═══════════ */
+.hero-grid{align-items:center}
+.hero-copy{position:relative;z-index:2}
+.hero-sub b{color:var(--ink)}
+.hero-cta{margin-top:1.7rem}
+.hero-cui{margin-top:1.4rem;max-width:46ch;padding-left:.9rem;
+  border-left:2px solid var(--brand-deep);font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+
+/* cota de pe planșă, sub titlu: elementul care ține minte pagina */
+.cota{display:flex;align-items:center;gap:.7rem;margin-top:1rem;max-width:22rem}
+.cota-line{position:relative;display:block;flex:1 1 auto;height:9px}
+.cota-line b{position:absolute;left:0;right:0;top:4px;height:1px;background:var(--ink-3);
+  transform:scaleX(0);transform-origin:left center}
+.cota-line i{position:absolute;top:0;width:1px;height:9px;background:var(--ink-3);opacity:0}
+.cota-line i:first-child{left:0}
+.cota-line i:last-child{right:0}
+.cota-val{font-family:Poppins,sans-serif;font-size:.68rem;letter-spacing:.2em;color:var(--ink-3);
+  white-space:nowrap}
+.js .cota.in .cota-line b{transform:scaleX(1);transition:transform .85s cubic-bezier(.2,.75,.25,1) .15s}
+.js .cota.in .cota-line i{opacity:1;transition:opacity .3s ease 1s}
+@media (prefers-reduced-motion:reduce){
+  .js .cota .cota-line b{transform:scaleX(1);transition:none}
+  .js .cota .cota-line i{opacity:1;transition:none}}
+
+/* Alin mare + caietul mic, amândoi sus */
+.duo{position:relative;display:block;padding:1.4rem 0 2.2rem;min-height:min(74vw,440px)}
+.duo .alin{position:relative;z-index:1;margin:0 0 0 auto;width:min(84%,382px);
+  background:#fff;padding:11px 11px 0;border-radius:5px;transform:rotate(-2.2deg);
+  box-shadow:0 28px 50px -26px rgba(22,21,27,.55),0 3px 8px rgba(22,21,27,.14)}
+.duo .alin img{display:block;width:100%;height:auto;border-radius:2px}
+.duo .alin figcaption{padding:.72rem .2rem .8rem}
+.duo .alin b{display:block;font-family:Poppins,sans-serif;font-weight:700;font-size:.82rem;
+  color:var(--ink);line-height:1.2}
+.duo .alin span{display:block;font-family:Poppins,sans-serif;font-size:.56rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-3);margin-top:.2rem}
+.duo .book{position:absolute;left:0;bottom:26%;z-index:3;width:min(46%,196px);aspect-ratio:1/1.414;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 24px 34px rgba(22,21,27,.3)) drop-shadow(0 4px 8px rgba(22,21,27,.14))}
+.duo .book .b3{transform:rotateY(19deg) rotateX(2deg) rotate(-5deg)}
+@media (max-width:920px){
+  #hero{padding-top:1.9rem}
+  .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-copy{display:contents}
+  .hero-grid h1{order:1}
+  .cota{order:2;margin-top:.8rem}.hero-sub{order:3;margin-top:1rem}
+  .duo{order:4;margin:.9rem 0 0;padding:0;min-height:0}
+  .hero-cta{order:5;margin-top:1rem}.hero-cui{order:6;margin-top:1.2rem}
+  .duo .alin{width:min(68%,272px);margin-right:5%}
+  .duo .book{width:min(40%,152px);left:0;bottom:9%}
+  .duo .alin figcaption{padding:.55rem .15rem .62rem}
+  .duo .alin b{font-size:.74rem}.duo .alin span{font-size:.52rem}
+}
+@media (max-width:560px){
+  .duo .alin{width:min(64%,218px)}
+  .duo .book{width:min(42%,132px)}
+  .duo .circle{width:min(78%,270px)}}
+
+/* ---------- simbolurile desenate: fiecare cu gestul lui ---------- */
+/* ușa din plan chiar se deschide, încet, cât ai clipi de două ori */
+.js .sk.in .usa{transform-box:view-box;animation:usa-bate 13s ease-in-out infinite}
+.js .sk.in .usa-a{transform-origin:196px 96px}
+.js .sk.in .usa-b{transform-origin:300px 216px;animation-duration:17s;animation-delay:-4s}
+@keyframes usa-bate{0%,62%,100%{transform:rotate(0deg)}28%{transform:rotate(-8deg)}}
+/* acul busolei își caută nordul și nu-l nimerește niciodată de tot */
+.js .sk.in .ac{transform-box:view-box;transform-origin:70px 70px;
+  animation:cauta-nord 9s ease-in-out infinite}
+@keyframes cauta-nord{0%,100%{transform:rotate(-3.4deg)}32%{transform:rotate(4.2deg)}
+  58%{transform:rotate(-1.7deg)}80%{transform:rotate(.9deg)}}
+/* arcul ceasului măsoară iar și iar cele douăzeci de minute */
+.js .sk.in .arc20{animation:masoara-20 11s cubic-bezier(.35,.7,.3,1) infinite}
+@keyframes masoara-20{0%{stroke-dashoffset:1;opacity:1}50%{stroke-dashoffset:0;opacity:1}
+  88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .js .sk.in .usa,.js .sk.in .ac,.js .sk.in .arc20{animation:none}}
+
+/* ---------- ce intră în preț ---------- */
+.price-in{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.5rem;text-align:left}
+.price-in li{position:relative;padding-left:1.35rem;font-size:.92rem;line-height:1.45;color:var(--ink-2)}
+.price-in li::before{content:"";position:absolute;left:.2rem;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--red)}
+.price-in li b{color:var(--ink)}
+
+/* ---------- ce câștigi din audit + planificator ---------- */
+.castig{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.1rem;max-width:62ch}
+.castig>li{position:relative;padding-left:1.6rem;font-size:1.02rem;line-height:1.55;color:var(--ink-2)}
+.castig>li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;
+  border-radius:50%;background:var(--red)}
+.castig .ex{margin:.6rem 0 0;padding:.8rem 1rem;background:var(--paper-2);border-left:2px solid var(--brand-deep);
+  border-radius:0 var(--r-md) var(--r-md) 0;font-size:.92rem;line-height:1.5;color:var(--ink-3)}
+.ce-audit{margin-top:2.4rem;max-width:62ch;padding-top:1.4rem;border-top:1px solid var(--line)}
+.ce-audit h3{margin:0 0 .6rem;font-size:1.12rem}
+.ce-audit p{margin:.5rem 0 0;font-size:.98rem;line-height:1.6;color:var(--ink-2)}
+.ce-audit p b{color:var(--ink)}
+
+/* ---------- greșelile de care te feresc cei 16 pași ---------- */
+.gresi{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:.9rem}
+.gresi li{position:relative;padding-left:1.5rem;font-weight:600;line-height:1.45;color:var(--ink)}
+.gresi li::before{content:"";position:absolute;left:0;top:.56em;width:9px;height:1.5px;background:var(--red)}
+.gresi li span{display:block;margin-top:.22rem;font-weight:400;font-size:.92rem;line-height:1.5;
+  color:var(--ink-3)}
+
+/* fără vizorul tehnic care urmărește cursorul */
+#cross{display:none!important}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet"><style id="bw-top-css">.bw-top{background:#F4F0E8;border-bottom:1px solid #D6CEBF;font-family:Poppins,sans-serif;color:#16130F;position:relative;z-index:50}.bw-top__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 2rem;box-sizing:border-box;max-width:calc(1112px + 2.4rem);min-height:4rem;margin:0 auto;padding:.6rem 1.2rem}.bw-top a{color:inherit;text-decoration:none}.bw-top__brand{display:flex;align-items:center;gap:.6rem;font-size:1.1rem;font-weight:600;letter-spacing:.01em;line-height:1}.bw-top__brand svg{display:block;width:40px;height:40px}.bw-top nav{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;font-size:.9rem;font-weight:500;letter-spacing:.03em;line-height:1.5;text-transform:uppercase}.bw-top nav a[aria-current]{font-weight:800;box-shadow:inset 0 -2px #E2B017}.bw-top nav a:hover{box-shadow:inset 0 -2px #16130F}</style></head>
+<body>
+<div id="cross" aria-hidden="true">
+  <div class="cu"></div><div class="ring"></div>
+  <div class="tag"><b>X</b> <span class="vx">0,00</span> &nbsp;<b>Y</b> <span class="vy">0,00</span></div>
+  <div class="dim" hidden></div><div class="dimtx" hidden></div>
+</div>
+
+<div class="bw-top"><div class="bw-top__in"><div class="bw-top__brand"><svg viewBox="30 18 105 118" aria-hidden="true" fill="none" stroke-width="8.5" stroke-linecap="round"><mask id="bwm"><rect x="0" y="0" width="160" height="160" fill="#fff"/><path d="M43 65 84 37l40 29v94H43z" fill="#000"/></mask><circle cx="49" cy="56" r="29" fill="#E2B017" mask="url(#bwm)"/><path stroke="#E2B017" d="M43 82V106q0 7 7 7H89q7 0 7-7V85a11.5 11.5 0 0 0-23 0v43M74 44l6-5q4-2 8 0l32 22q4 3 4 9v43"/><path stroke="#fff" stroke-linecap="butt" d="M74 44 47 62q-4 3-4 8v12"/></svg><span>BUILDWISE</span></div><nav aria-label="Meniu"><a href="https://calculator.inhabitstudio.ro/">Calculator</a><a href="https://inhabitstudio.ro/minicurs/">Minicurs</a><a href="https://planificator.inhabitstudio.ro/" aria-current="page">Planificator</a><a href="https://inhabitstudio.ro/servicii-de-consultanta/">Consultanță</a><a href="https://buildwise-course.thinkific.com/collections">Seminarii</a></nav></div></div>
+
+<main>
+
+<!-- ════════ 1 · HERO ════════ -->
+<section class="sec" id="hero">
+  <div class="wrap stage hero-grid">
+    <div class="hero-copy">
+      <h1><span data-split>Decizii care îți salvează<br>zeci de mii de euro.</span></h1>
+      <p class="hero-sub rv">Sunt <b>arh. Alin Ionescu</b> și ajut familiile care își doresc o casă
+        construită pe nevoile lor, sănătoasă și eficientă energetic, ca să salveze timp și bani.</p>
+      <div class="hero-cta rv">
+        <a class="btn btn-primary" href="#pret" data-buy>Cumpără · <span data-pret>250 lei</span></a>
+        <a class="btn btn-ghost lift" href="#pret">Ce primești</a>
+      </div>
+      <p class="hero-cui rv">Programează un audit de 20 de minute cu mine, ca să afli cum putem
+        lucra împreună.</p>
+    </div>
+    <div class="duo rv" id="bookstage">
+      <figure class="alin">
+        <img src="assets/img/alin-hero.webp" width="592" height="740" fetchpriority="high"
+             alt="arh. Alin George Ionescu">
+        <figcaption><b>arh. Alin Ionescu</b></figcaption>
+      </figure>
+      <div class="book float" id="book">
+        <div class="b3">
+          <span class="b-back"></span>
+          <span class="b-spine"></span>
+          <img class="b-front" src="https://planificator.inhabitstudio.ro/assets/img/coperta.webp" alt="Coperta Planificatorul Casei Tale, de arh. Anca Oprea și arh. Alin George Ionescu">
+          <span class="b-hinge"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap stage ticker rv" aria-hidden="true"><ul id="tick"></ul></div>
+</section>
+
+<!-- ════════ 2 · DESCRIERE VIS ════════ -->
+<section class="sec" id="vis">
+  <div class="wrap stage">
+    <h2 class="rv">Cum te va ajuta<br>acest audit + planificator?</h2>
+    <ul class="castig">
+      <li class="rv">O să salvezi metri pătrați inutili în proiectare, care îți vor economisi
+        zeci de mii de euro în execuție.
+        <p class="ex">Un metru pătrat neoptimizat te costă în execuție 1.500 de euro. La o familie
+          am reușit să optimizăm 29 m² din configurația holurilor și amplasarea scării, deci a
+          salvat aproximativ 45.000 de euro.</p></li>
+      <li class="rv">Vei ști ce materiale și ce sistem de construcție să alegi pentru casa ta.</li>
+      <li class="rv">Vei face economie la facturile de încălzire și răcire în viitoarea casă.</li>
+      <li class="rv">Vei orienta corect casa pe teren, ca să beneficiezi gratis de încălzirea
+        soarelui de iarnă.</li>
+      <li class="rv">Te vei bucura de un spațiu interior care se potrivește cu stilul tău de viață
+        și cu obiceiurile tale.</li>
+      <li class="rv">Camerele tale vor fi adaptate ca gabarit pieselor de mobilier care susțin
+        viața pe care ți-o dorești.</li>
+      <li class="rv">Vei putea aproxima corect costurile casei tale.</li>
+    </ul>
+    <div class="ce-audit rv">
+      <h3>Ce înseamnă auditul</h3>
+      <p>Analizăm situația ta actuală, îți ofer următorii pași pentru realizarea corectă a casei
+        tale și îți spun cum putem lucra împreună.</p>
+      <p><b>Nu este o consultanță</b>, ci o întâlnire de cunoaștere și de prezentare a variantelor
+        de lucru împreună.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 3 · BUGET ════════ -->
+<section class="sec" id="valoare">
+  <div class="wrap stage">
+    <h2 class="rv">8 din 10 familii își depășesc<br>bugetul propus la început.</h2>
+    <p class="lede rv bud-goal">Scopul Planificatorului este să te ajute să păstrezi spațiul care
+      îți face viața mai bună, să elimini metrii pătrați irosiți și să reduci costurile încă din
+      proiect.</p>
+    <p class="lede rv bud-intro">Numărul și dimensiunea camerelor decid suprafața casei, iar
+      suprafața decide bugetul. <strong>De câți metri pătrați ai nevoie ca să locuiești bine?</strong></p>
+  </div>
+</section>
+
+<!-- ════════ 5 · CONȚINUT ════════ -->
+<section class="sec" id="continut">
+  <div class="wrap stage">
+    <div class="map-grid">
+      <div>
+        <h2 class="rv" style="margin-bottom:1.4rem">Harta de la idei<br>la mutare.</h2>
+        <p class="lede rv">Am structurat tot procesul în 16 pași care, luați în ordinea corectă,
+          te vor feri de următoarele greșeli costisitoare:</p>
+        <ul class="gresi">
+          <li class="rv">Cumperi terenul fără să ceri certificatul de urbanism.
+            <span>Afli după aceea că nu ai voie cu etaj sau că nu ai apă și curent la stradă.</span></li>
+          <li class="rv">Cumperi terenul înainte să știi de ce casă ai nevoie.
+            <span>Terenul e prea îngust pentru casa pe un singur nivel pe care o voiai.</span></li>
+          <li class="rv">Ceri oferte pe o schiță, înainte de proiectul complet.
+            <span>Ofertele nu se pot compara, iar prețul crește pe parcurs prin „suplimentări”.</span></li>
+          <li class="rv">Comanzi ferestrele după planuri, înainte să fie zidurile ridicate.
+            <span>Golurile reale ies puțin diferite și ferestrele nu se potrivesc.</span></li>
+          <li class="rv">Alegi un proiect tip dintr-un catalog și nici nu analizezi terenul.
+            <span>Sufrageria ajunge spre nord, iar geamurile mari dau spre drum.</span></li>
+        </ul>
+      </div>
+      <figure class="map-img rv" id="mapimg"><img src="https://planificator.inhabitstudio.ro/assets/img/harta-16-pasi.webp" alt="Harta celor 16 etape ale construirii casei, din Planificatorul Casei Tale" loading="lazy"></figure>
+    </div>
+
+    <div class="mid-cta rv">
+      <a class="btn btn-primary" href="#" data-buy>Vreau să iau deciziile potrivite<span>pentru construirea casei mele</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 6 · PAGINI PE ECRAN ════════ -->
+<section class="sec" id="pagini">
+  <div class="wrap stage">
+    <div style="display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:flex-end">
+      <div>
+        <h2 class="rv">Răsfoiește planificatorul.</h2>
+      </div>
+    </div>
+    <div class="pagestage rv">
+      <div class="pagewrap">
+        <div class="pagetrack" id="pagetrack"></div>
+      </div>
+      <button type="button" class="pgarrow prev" id="prev" aria-label="Pagina anterioară"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="pgarrow next" id="next" aria-label="Pagina următoare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ════════ 5 · RECENZII ════════ -->
+<section class="sec" id="recenzii">
+  <div class="wrap stage">
+    <h2 class="rv">Oameni care<br>își construiesc casa.</h2>
+    <div class="revmarq rv">
+      <div class="revs" id="revs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 7 · PREȚ ════════ -->
+<section class="sec" id="pret">
+  <div class="wrap stage">
+    <div class="price-wrap" style="margin-top:1.4rem">
+      <div class="price-card rv">
+        <p class="price-lead">Pregătește prima versiune a casei tale: nevoile, prioritățile,
+          suprafața, mobilarea și întrebările.</p>
+        <ul class="price-in">
+          <li><b>Planificatorul Casei Tale</b> — PDF, 60 de pagini, 9 capitole.</li>
+          <li><b>20 de minute cu arh. Alin Ionescu</b> — vezi cum te poate ajuta pentru
+            viitoarea ta casă, prin educație și consultanță.</li>
+        </ul>
+        <div class="price-now"><span class="big" data-pret>250 lei</span></div>
+        <a class="btn btn-primary" href="#" data-buy>Cumpără acum</a>
+      </div>
+      <div class="keeps rv">
+        <p class="keeps-h">Cu ce rămâi după ce îl completezi?<br><span>Vei ști mai clar:</span></p>
+        <ul>
+          <li>de ce suprafață ai nevoie;</li>
+          <li>cum poți optimiza suprafața, ca să te coste mai puțin execuția;</li>
+          <li>care sunt prioritățile familiei;</li>
+          <li>ce piese de mobilier și echipamente trebuie integrate;</li>
+          <li>ce întrebări trebuie puse despre teren;</li>
+          <li>ce nivel de eficiență energetică urmărești;</li>
+          <li>ce sistem constructiv să alegi.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 6 · AUTORI ════════ -->
+<section class="sec" id="autori">
+  <div class="wrap stage">
+    <h2 class="rv">Fă cunoștință<br>cu Anca și Alin.</h2>
+    <p class="lede rv" style="margin-top:1.1rem">Arhitecți certificați pentru proiectarea clădirilor pasive. Coautori ai programului de mentorat <b>Buildwise</b>, prin care îndrumă familiile spre a construi <b>locuințe care consumă puțin, dar oferă mult</b>, amplificând bunăstarea locuirii prin lumină, confort și sănătate.</p>
+    <div class="aut rv">
+      <div class="person">
+        <img src="https://planificator.inhabitstudio.ro/assets/img/anca-oprea.webp" alt="Arh. Anca Oprea" width="88">
+        <div>
+          <p class="role">Coautoare</p>
+          <h3>arh. Anca Oprea</h3>
+          <p>Cu o perspectivă axată pe esență și filosofie, coautoarea Refugiului Scara, la 2.146 m
+            în Munții Făgăraș — un proiect adaptat locului, climei și resurselor limitate, premiat
+            la SHARE Architecture Awards 2024 pentru sustenabilitate și eficiență energetică pasivă.</p>
+        </div>
+      </div>
+      <div class="person">
+        <img src="https://planificator.inhabitstudio.ro/assets/img/alin-ionescu.webp" alt="Arh. Alin George Ionescu" width="88">
+        <div>
+          <p class="role">Coautor</p>
+          <h3>arh. Alin George Ionescu</h3>
+          <p>Preocupat de oameni, de calitatea spațiului interior și de o locuire mai bună, a ajutat prin webinarii și mentorat sute de români să construiască mai bine.</p>
+          <p class="motto">„Cred în case făcute cu suflet și sens pentru oameni, eficiente și confortabile, care să te odihnească.”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 8 · FAQ ════════ -->
+<section class="sec" id="faq">
+  <div class="wrap stage">
+    <h2 class="rv" style="white-space:nowrap;font-size:clamp(1.7rem,3.8vw,2.7rem)">Ce ne întreabă oamenii.</h2>
+    <div class="faq rv" id="faqbox"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#hero" style="font-size:.9rem">Inhabit<em>·</em>Studio</a>
+        <p style="margin-top:.8rem;max-width:32ch">Birou de arhitectură. Case eficiente energetic, proiectate pe felul în care trăiesc oamenii din ele.</p>
+      </div>
+      <div>
+        <p><a href="https://inhabitstudio.ro/servicii-de-consultanta/">Rezervă o consultanță</a><br>
+          <a href="mailto:office@inhabitstudio.ro">office@inhabitstudio.ro</a><br>
+          <a href="https://inhabitstudio.ro">inhabitstudio.ro</a></p>
+      </div>
+      <div>
+        <p><a href="https://planificator.inhabitstudio.ro/termeni.html">Termeni și condiții</a><br>
+          <a href="https://planificator.inhabitstudio.ro/confidentialitate.html">Politica de confidențialitate</a><br>
+          <a href="https://planificator.inhabitstudio.ro/confidentialitate.html#cookies">Politica de cookies</a></p>
+      </div>
+    </div>
+
+    <div class="sal">
+      <a class="salimg" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener"><img src="https://planificator.inhabitstudio.ro/assets/img/anpc-sal.png" width="201" height="50" alt="ANPC – Soluționarea alternativă a litigiilor"></a>
+    </div>
+
+    <p class="fine">Autori: arh. Anca Oprea și arh. Alin George Ionescu. Redactare și componentă narativă: Diana Șerbănescu. Planificatorul nu înlocuiește proiectarea realizată de arhitecți, ingineri și specialiști autorizați. Valorile și costurile din material sunt orientative și se adaptează la teren, localitate, soluția constructivă și reglementările aplicabile. © Inhabit Studio &amp; Empatic Studio.</p>
+  </div>
+</footer>
+
+<div id="lightbox" aria-hidden="true"><div><div class="lbview"><img alt=""></div><div class="cap"></div></div></div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   CONFIG — schimbă doar aici
+   ═══════════════════════════════════════════════ */
+const CONFIG = {
+  pret: '250 lei',                           // prețul, așa cum se afișează peste tot
+  buyUrl: 'https://inhabitstudio.ro/cos?add-to-cart=4869',  // linkul de plată (coșul WooCommerce); '#' = comandă prin email
+  orderEmail: 'office@inhabitstudio.ro'      // unde vin comenzile cât timp nu e link de plată
+};
+/* ═══════════════════════════════════════════════ */
+
+document.documentElement.classList.add('js');
+const $=(s,c)=>(c||document).querySelector(s), $$=(s,c)=>[...(c||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf=new Intl.NumberFormat('ro-RO');
+
+const PAY=CONFIG.buyUrl&&CONFIG.buyUrl!=='#';
+const MAIL='mailto:'+CONFIG.orderEmail+'?subject='+encodeURIComponent('Comandă Planificatorul Casei Tale')+
+  '&body='+encodeURIComponent('Bună ziua,\n\nAș dori să comand Planificatorul Casei Tale (PDF, '+CONFIG.pret+').\n\nNume:\nTelefon:\n\nMulțumesc!');
+$$('[data-pret]').forEach(e=>e.textContent=CONFIG.pret);
+$$('[data-buy]').forEach(a=>{
+  if(PAY){a.href=CONFIG.buyUrl;a.target='_blank';a.rel='noopener';}
+  else if(a.getAttribute('href')==='#') a.href=MAIL;
+});
+/* ─── titlul pornește imediat ─── */
+split();
+{const c=$('.cota'); if(c) requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')));}
+
+/* ─── titlu literă cu literă ─── */
+function split(){
+  const h=$('#hero h1'); if(!h||h.dataset.done) return; h.dataset.done=1;
+  headings();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('in')));
+}
+
+/* ─── reveal + desene, cu decalaj pe chenare ─── */
+function reveals(){
+  $$('.vcard,.pf,.person,.price-card,.keeps,.acc details,.faq details,.readout,.plan-board')
+    .forEach(e=>e.classList.add('lift'));
+  $$('.vcard,.pf,.rev,.price-card').forEach(e=>{
+    const c=document.createElement('span'); c.className='corner'; c.setAttribute('aria-hidden','true');
+    e.prepend(c);
+  });
+  // fiecare chenar primește reveal propriu, decalat față de vecinii lui
+  $$('.vgrid,.proof,.aut,.acc,.price-wrap,.faq').forEach(g=>{
+    [...g.children].forEach((c,i)=>{
+      c.classList.add('rv');
+      c.style.transitionDelay=Math.min(i,7)*55+'ms';
+    });
+  });
+  const els=$$('.rv,.sk');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }),{rootMargin:'0px 0px -7% 0px',threshold:.04});
+  els.forEach(el=>{ const r=el.getBoundingClientRect();
+    if(r.top<innerHeight*1.02) el.classList.add('in'); else io.observe(el); });
+  setTimeout(()=>els.forEach(el=>el.classList.add('in')),4500);
+}
+
+/* ─── recenzii ─── */
+const REVS=[
+ ['Exercițiul cu mobilierul decupat pe caroiaj m-a ajutat să reduc suprafața din plan cu 18 m². Am putut vedea mai clar cum se așază mobilierul și cum funcționează camerele. Pentru mine, rezultatul a fost un plan mai eficient, cu mai puțini metri pătrați de construit.','Daina H.'],
+ ['Planificatorul și ședința de claritate cu cei doi arhitecți m-au ajutat să separ ce îmi doresc de ce este fezabil și ce trebuie decis acum de ce poate aștepta. Înainte, mă uitam la așternuturi fără să am fundația turnată. Acum am găsit structura, claritatea și direcția de care aveam nevoie.','Diana Ș.'],
+ ['Am cumpărat planificatorul înainte să semnez pentru teren. Lista de verificări m-a ajutat să evit costurile ascunse ale unui teren ieftin pe care pusesem ochii, dar cu probleme care m-ar fi costat mult mai mult în execuție. Pentru mine, acesta a fost cel mai valoros lucru.','Denis A.'],
+ ['Pentru mine, valoarea planificatorului stă în etapa de concept, când începi să conturezi casa. Te ajută să gândești din timp deciziile și să identifici posibile greșeli înainte de execuție, când corectarea lor poate costa mult mai mult timp și bani.','Luca Porumb']
+];
+
+function revs(){
+  const b=$('#revs'); if(!b) return;
+  const card=r=>{
+    const d=document.createElement('article'); d.className='rev lift';
+    d.innerHTML='<q>'+r[0]+'</q><div class="who"><span class="av">'+r[1][0]+'</span>'+
+      '<div><b>'+r[1]+'</b></div></div>';
+    return d;
+  };
+  // Banda e formată din seturi identice. Animația mută exact jumătate din ea,
+  // adică un număr întreg de seturi, deci reluarea cade peste ea însăși: fără salt,
+  // fără loc gol. Fiecare card își poartă spațiul în margine, nu în „gap", altfel
+  // ultimul card n-ar avea spațiu după el și jumătatea n-ar mai fi exactă.
+  const set=(ascuns)=>REVS.map(card).forEach(d=>{ if(ascuns) d.setAttribute('aria-hidden','true'); b.appendChild(d); });
+
+  const construieste=()=>{
+    b.innerHTML='';
+    set(false);
+    const latSet=b.scrollWidth;                       // lățimea unui set, cu spațiile lui
+    const latEcran=b.parentElement.offsetWidth;
+    // câte seturi acoperă ecranul, cu o rezervă de 25%
+    const k=Math.max(1,Math.ceil(latEcran*1.25/latSet));
+    for(let i=1;i<2*k;i++) set(true);                 // în total 2k seturi: două jumătăți identice
+    b.style.animationDuration=Math.round(latSet*k/34)+'s';
+  };
+
+  construieste();
+
+  // la rotirea telefonului sau la redimensionare, banda se reface ca să nu rămână gol
+  let latVeche=b.parentElement.offsetWidth, t;
+  addEventListener('resize',()=>{
+    clearTimeout(t);
+    t=setTimeout(()=>{
+      const lat=b.parentElement.offsetWidth;
+      if(Math.abs(lat-latVeche)>60){ latVeche=lat; construieste(); }
+    },250);
+  });
+}
+
+/* ─── clip ─── */
+function clip(){
+  const v=$('#vclip'), p=$('#vplay'); if(!v) return;
+  p.addEventListener('click',()=>{ v.controls=true; v.play(); });
+  v.addEventListener('play',()=>{ p.hidden=true; });
+  v.addEventListener('ended',()=>{ p.hidden=false; v.controls=false; });
+}
+
+/* ─── imagini mărite ─── */
+function zoom(){
+  $$('#mapimg').forEach(f=>f.addEventListener('click',()=>{
+    const im=$('img',f);
+    openLb(im.src,im.alt,f.querySelector('figcaption')?.textContent||'');
+  }));
+}
+
+/* ─── plimbarea: secțiunile se retrag ─── */
+function walk(){
+  if(RM) return;
+  const secs=$$('.sec'), stages=secs.map(s=>$('.stage',s)), decos=secs.map(s=>$('.deco',s));
+  const narrow=innerWidth<820;
+  let raf=false;
+  function frame(){
+    const vh=innerHeight;
+    secs.forEach((s,i)=>{
+      const r=s.getBoundingClientRect();
+      if(r.bottom<-200||r.top>vh+200){ return; }
+      const st=stages[i]; if(!st) return;
+      let scale=1,op=1,ty=0,bl=0;
+      if(r.bottom<vh*.62){                          // aproape a ieșit sus, se dă în spate
+        const t=Math.min(1,Math.max(0,1-r.bottom/(vh*.62)));
+        scale=1-.05*t; op=1-.55*t; ty=-26*t; bl=narrow?0:1.4*t;
+      }else if(r.top>vh*.82){                       // vine de jos
+        const t=Math.min(1,(r.top-vh*.82)/(vh*.24));
+        scale=1-.025*t; op=1-.4*t; ty=20*t;
+      }
+      st.style.transform='translate3d(0,'+ty.toFixed(2)+'px,0) scale('+scale.toFixed(4)+')';
+      st.style.opacity=op.toFixed(3);
+      st.style.filter=bl>.05?'blur('+bl.toFixed(2)+'px)':'';
+      const d=decos[i];
+      if(d) d.style.transform='translate3d(0,'+((vh*.5-r.top-r.height*.5)*.055).toFixed(1)+'px,0)';
+    });
+    raf=false;
+  }
+  addEventListener('scroll',()=>{ if(!raf){raf=true;requestAnimationFrame(frame);} },{passive:true});
+  addEventListener('resize',frame); frame();
+}
+
+/* ─── cursor: plus mic + coordonate, cerc gol la clic ─── */
+function cursor(){
+  if(RM||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const c=$('#cross'), cu=$('.cu',c), ring=$('.ring',c), tag=$('.tag',c),
+        vx=$('.vx',c), vy=$('.vy',c), dim=$('.dim',c), dtx=$('.dimtx',c);
+  document.documentElement.classList.add('nocur');
+  let x=0,y=0,raf=false,hov=null;
+  function frame(){
+    cu.style.left=x+'px'; cu.style.top=y+'px';
+    ring.style.left=x+'px'; ring.style.top=y+'px';
+    tag.style.left=x+'px'; tag.style.top=y+'px';
+    vx.textContent=(x/100).toFixed(2).replace('.',',');
+    vy.textContent=(y/100).toFixed(2).replace('.',',');
+    if(hov){
+      const r=hov.getBoundingClientRect();
+      dim.hidden=false; dtx.hidden=false;
+      dim.style.left=r.left+'px'; dim.style.width=r.width+'px'; dim.style.top=(r.bottom+8)+'px';
+      dtx.style.left=(r.left+r.width/2)+'px'; dtx.style.top=(r.bottom+8)+'px';
+      dtx.textContent=(r.width/100).toFixed(2).replace('.',',')+' m';
+    }else{ dim.hidden=true; dtx.hidden=true; }
+    raf=false;
+  }
+  addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse') return;
+    x=e.clientX; y=e.clientY; c.classList.add('on');
+    const t=e.target.closest('.rev,.vcard,.pf,.person,.price-card,.sheet,.acc details,.faq details');
+    hov = t && t.getBoundingClientRect().width>60 ? t : null;
+    c.classList.toggle('over', !!e.target.closest('a,button,summary,input,.piece'));
+    if(!raf){ raf=true; requestAnimationFrame(frame); }
+  },{passive:true});
+  addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse') c.classList.add('hit'); },{passive:true});
+  addEventListener('pointerup',()=>c.classList.remove('hit'),{passive:true});
+  addEventListener('pointerleave',()=>c.classList.remove('on'));
+  addEventListener('blur',()=>c.classList.remove('on'));
+}
+
+/* ─── capitole ─── */
+const CHAPS=[
+['0','Punctul de plecare','Harta deciziilor și unde te afli acum.',
+ 'Cei 16 pași ai construcției, de la tema de claritate până la mutare, fiecare cu subetapele lui. Plus lista scurtă care îți spune în ce etapă ești: ai teren sau îl cauți, ai buget ferm sau orientativ, decizi singur sau în familie, începi anul acesta sau peste trei.'],
+['1','Terenul','Ce verifici înainte să semnezi.',
+ 'Terenul citit prin șapte lentile: formă și pantă, acces și utilități, sol, vecinătate, orientare cardinală, vegetație și apă, drenaj. Pentru fiecare, ce verifici, când devine scump și ce faci. Plus tabelul cu documentele care îți spun ce poți construi: certificat de urbanism, extras de carte funciară, ridicare topografică, studiu geotehnic, PUZ. Și exercițiul de amplasare a casei pe parcelă.'],
+['2','Viziunea','50 de întrebări care scot casa din capul tău.',
+ 'Împărțite pe teme: context și evoluție, suprafață și spații principale, relația cu exteriorul, estetică și atmosferă, buget și priorități. „Câte persoane pot lucra simultan de acasă?” „Câte persoane trebuie să stea așezate simultan în living și pe ce?” Plus exercițiul pentru cupluri: fiecare alege trei priorități și trei compromisuri, apoi discutați doar diferențele.'],
+['3','Desenul','Foi cu caroiaj și mobilier decupabil la scară.',
+ 'Printezi planșele pe A3 și desenezi: conturul casei, pereții, ușile cu sensul de deschidere, ferestrele, circulațiile. Decupezi piesele de mobilier din cele patru planșe și le muți pe plan. Amplasarea mobilierului arată dacă încăperea e suficientă, dacă ușile se deschid și dacă poți circula.'],
+['4','Energia','Cinci principii și cifrele care le însoțesc.',
+ 'Termoizolație, punți termice, tâmplărie și orientare, etanșeitate, ventilație cu recuperare. Tabelul cu grosimi pentru casă eficientă față de casă pasivă: pereți 15-20 cm față de 25-30 cm, acoperiș 30-35 cm față de 40-45 cm. Uw de la 1,3 la sub 0,8 W/m²K. Trei niveluri de ambiție, cu consumul estimat: nZEB 80-120, eficientă 30-50, pasivă 15 kWh/m² pe an.'],
+['5','Structura','Cinci sisteme, comparate pe criterii reale.',
+ 'Zidărie portantă, cadre din beton armat, timberframe, structură metalică ușoară, CLT. Comparația se face pe ce contează pentru tine: buget strâns duce la zidărie; mutare rapidă duce la timberframe sau CLT, cu casa la roșu în 1-2 săptămâni de la livrare; deschideri mari duc la cadre de beton sau CLT, fiindcă zidăria portantă se oprește la 4-5 metri; teren dificil duce la sisteme ușoare, care ieftinesc fundația.'],
+['6','Bugetul','Tabel pe camere și 15 principii de economie.',
+ 'Formula: suprafață construită × cost orientativ pe metru pătrat, plus proiectare, avize, racorduri, amenajări exterioare, mobilier și rezervă. Tabelul se completează cameră cu cameră, cu o coloană de notații de optimizare. Apoi principiile: mobilier multifuncțional, bucătărie pe module de 30, 40 și 60 cm, depozitare până în tavan, spațiul de sub scară, mai multă sticlă și mai puțină ramă la tâmplărie.'],
+['7','Constructorul','Filtrul celor trei oferte și clauzele de contract.',
+ 'Ceri oferta după proiectul tehnic, nu după planurile de autorizare. Minimum trei oferte pe aceleași cantități. Semnalele de analizat: oferta cu 25% sub celelalte două, avansul peste 15-20%, devizul prezentat doar ca valoare totală. Cele cinci clauze: termen și penalități de 0,05-0,1% pe zi, plăți corelate cu stadiile fizice, garanție conform Legii 10/1995, aprobarea scrisă a lucrărilor suplimentare, dreptul de reziliere la abateri repetate.'],
+['8','Evaluarea','Ce ai clarificat și ce discuți cu arhitectul.',
+ 'Zece afirmații de bifat: știu ce spații sunt obligatorii, am o suprafață țintă și o limită, am identificat trei priorități la care nu renunț, știu ce compromisuri accept, am o idee realistă despre bugetul total. Ce rămâne nebifat devine agenda primei ședințe cu echipa de proiectare.']
+];
+function accord(){
+  const b=$('#acc'); if(!b) return;
+  CHAPS.forEach((c,i)=>{
+    const d=document.createElement('details');
+    d.innerHTML='<summary><span class="no">'+c[0]+'</span><span class="ti"><b>'+c[1]+'</b><i>'+c[2]+'</i></span><span class="ar">&#9660;</span></summary><div class="body">'+c[3]+'</div>';
+    b.appendChild(d);
+  });
+}
+
+/* ─── dispozitive: monitor, laptop, tabletă, telefon ─── */
+/* Paginile din caiet, afișate ca foi, nu în machete de dispozitiv.
+   Toate sunt pagini duble din PDF, la aceeași mărime: [fișier, titlu, referință] */
+const PAGINI=[
+ ['foaie-05','Harta simplificată a procesului','Capitolul 0 · p. 2–3'],
+ ['foaie-11','50 de întrebări esențiale','Capitolul 2 · p. 14–15'],
+ ['foaie-29','Buget și optimizări','Capitolul 6 · p. 50–51']
+];
+function pagini(){
+  const t=$('#pagetrack'), dots=$('#dots'), w=$('.pagewrap'); if(!t) return;
+  const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let i=0, trasa=null, mutat=false;
+  PAGINI.forEach((p,k)=>{
+    const s=document.createElement('div'); s.className='pageslide'+(k?'':' on');
+    const src='https://planificator.inhabitstudio.ro/assets/img/'+p[0];
+    s.innerHTML='<figure><button type="button" class="sheet spread" aria-label="Mărește: '+esc(p[1])+'">'+
+      '<img src="'+src+'.webp" srcset="'+src+'-1200.webp 1200w,'+src+'.webp 2400w" sizes="(max-width:920px) 100vw,880px" '+
+      'width="2400" height="1698" alt="'+esc(p[1])+', pagină din Planificatorul Casei Tale" '+(k<2?'':'loading="lazy"')+'>'+
+      '<span class="mag">Atinge pentru mărire</span></button>'+
+      '<figcaption class="pagecap"><b>'+esc(p[1])+'</b>'+(p[2]?'<span>'+esc(p[2])+'</span>':'')+'</figcaption></figure>';
+    // clic pe foaie = mărire, dar nu la sfârșitul unei glisări
+    $('button',s).addEventListener('click',()=>{ if(!mutat) openLb(src+'.webp',p[1],p[2]); });
+    t.appendChild(s);
+    const b=document.createElement('button'); b.type='button';
+    b.className=k?'':'on'; b.setAttribute('aria-label','Pagina '+(k+1)+': '+p[1]);
+    b.addEventListener('click',()=>go(k)); dots.appendChild(b);
+  });
+
+  const lat=()=>w.getBoundingClientRect().width;
+  const foi=()=>$$('.pageslide',t);
+
+  /* banda ia înălțimea foii curente: altfel o pagină lată lasă gol sub ea,
+     fiindcă rândul se înalță după cea mai înaltă dintre toate */
+  function inalta(){
+    const s=foi()[i]; if(!s) return;
+    // offsetHeight, nu getBoundingClientRect: a doua include scalarea din tranziție
+    // și ar tăia legenda cât timp foaia încă se așază
+    const h=s.offsetHeight;
+    if(h) t.style.height=h+'px';
+  }
+  function aseaza(px,lin){
+    t.style.transition = lin ? 'none' : '';
+    t.style.transform='translate3d('+px+'px,0,0)';
+  }
+  function go(n){
+    i=(n+PAGINI.length)%PAGINI.length;
+    aseaza(-i*lat(),false);
+    foi().forEach((s,k)=>s.classList.toggle('on',k===i));
+    // foaia următoare e deja încărcată când ajungi la ea
+    const urm=$('img',foi()[(i+1)%PAGINI.length]); if(urm) urm.loading='eager';
+    $$('button',dots).forEach((b,k)=>b.classList.toggle('on',k===i));
+    inalta();
+  }
+
+  /* glisare care urmărește degetul sau mouse-ul, nu doar un prag */
+  w.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    trasa={x:e.clientX,y:e.clientY,baza:-i*lat(),ax:null}; mutat=false;
+  });
+  w.addEventListener('pointermove',e=>{
+    if(!trasa) return;
+    const dx=e.clientX-trasa.x, dy=e.clientY-trasa.y;
+    if(trasa.ax===null){
+      if(Math.abs(dx)<5&&Math.abs(dy)<5) return;
+      trasa.ax = Math.abs(dx)>Math.abs(dy) ? 'x' : 'y';
+      if(trasa.ax==='y'){ trasa=null; return; }   // scroll vertical: lăsăm pagina
+      w.setPointerCapture?.(e.pointerId);
+    }
+    mutat=true;
+    // la capete trage mai greu, ca să se simtă marginea
+    let d=dx;
+    if((i===0&&dx>0)||(i===PAGINI.length-1&&dx<0)) d=dx*.34;
+    aseaza(trasa.baza+d,true);
+  });
+  const lasa=e=>{
+    if(!trasa) return;
+    const dx=e.clientX-trasa.x; trasa=null;
+    w.releasePointerCapture?.(e.pointerId);
+    if(!mutat){ go(i); return; }
+    const prag=Math.min(90,lat()*.18);
+    go(Math.abs(dx)>prag ? i+(dx<0?1:-1) : i);
+  };
+  w.addEventListener('pointerup',lasa);
+  w.addEventListener('pointercancel',lasa);
+  w.addEventListener('dragstart',e=>e.preventDefault());
+
+  $('#next').addEventListener('click',()=>go(i+1));
+  $('#prev').addEventListener('click',()=>go(i-1));
+  addEventListener('keydown',e=>{
+    const r=w.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight) return;
+    if(e.key==='ArrowRight') go(i+1); if(e.key==='ArrowLeft') go(i-1);
+  });
+
+  // pozițiile sunt în pixeli, deci se recalculează la redimensionare
+  let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{
+    t.style.transition='none'; go(i); requestAnimationFrame(()=>t.style.transition=''); },120); });
+  // foaia își schimbă înălțimea când se încarcă imaginea sau când se așază fontul
+  // legendei, deci o urmărim în loc să o măsurăm o singură dată
+  if(window.ResizeObserver){
+    const ro=new ResizeObserver(()=>inalta());
+    foi().forEach(s=>ro.observe(s));
+  } else {
+    $$('img',t).forEach(im=>im.addEventListener('load',inalta));
+  }
+  requestAnimationFrame(inalta);
+}
+
+/* ─── mărire: deschidere, pinch, dublu-tap, tragere ─── */
+function openLb(src,titlu,ref){
+  const lb=$('#lightbox'); $('img',lb).src=src; $('img',lb).alt=titlu||'';
+  $('.cap',lb).textContent=[titlu,ref].filter(Boolean).join(' · ');
+  lb.classList.add('on'); lb.setAttribute('aria-hidden','false');
+  lb._reset&&lb._reset();
+}
+function lightbox(){
+  const lb=$('#lightbox'), view=$('.lbview',lb), im=$('img',lb);
+  let sc=1,tx=0,ty=0;
+  const pts=new Map(); let pinch=null, drag=null, moved=false;
+  const clamp=()=>{
+    const r=view.getBoundingClientRect(), w=im.offsetWidth*sc, h=im.offsetHeight*sc;
+    tx = w<=r.width ? (r.width-w)/2 : Math.min(0,Math.max(r.width-w,tx));
+    ty = h<=r.height? (r.height-h)/2: Math.min(0,Math.max(r.height-h,ty));
+  };
+  const apply=()=>{ clamp(); im.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')';
+    lb.classList.toggle('zoomed',sc>1.01); };
+  const reset=()=>{ sc=1;tx=0;ty=0;im.style.transform='';lb.classList.remove('zoomed','panning'); };
+  lb._reset=reset;
+  const close=()=>{ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); reset(); };
+  // mărire spre punctul atins
+  const zoomTo=(f,cx,cy)=>{
+    const r=view.getBoundingClientRect(), x=cx-r.left, y=cy-r.top;
+    const ns=Math.min(4,Math.max(1,f));
+    tx = x-(x-tx)*(ns/sc); ty = y-(y-ty)*(ns/sc); sc=ns; apply();
+  };
+  view.addEventListener('pointerdown',e=>{
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false;
+    if(pts.size===2){ const [a,b]=[...pts.values()];
+      pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:sc}; drag=null; }
+    else if(sc>1.01){ drag={x:e.clientX-tx,y:e.clientY-ty}; lb.classList.add('panning'); }
+  });
+  view.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=true;
+    if(pinch&&pts.size===2){ const [a,b]=[...pts.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      zoomTo(pinch.s*(d/pinch.d),(a.x+b.x)/2,(a.y+b.y)/2); }
+    else if(drag){ tx=e.clientX-drag.x; ty=e.clientY-drag.y; apply(); }
+  });
+  const up=e=>{ pts.delete(e.pointerId);
+    if(pts.size<2) pinch=null;
+    if(pts.size===0){ drag=null; lb.classList.remove('panning');
+      if(!moved){ if(sc>1.01) reset(); else zoomTo(2.4,e.clientX,e.clientY); } } };
+  view.addEventListener('pointerup',up); view.addEventListener('pointercancel',up);
+  view.addEventListener('dblclick',e=>{ e.preventDefault(); sc>1.01?reset():zoomTo(2.4,e.clientX,e.clientY); });
+  view.addEventListener('wheel',e=>{ if(!lb.classList.contains('on')) return;
+    e.preventDefault(); zoomTo(sc*(e.deltaY<0?1.18:1/1.18),e.clientX,e.clientY); },{passive:false});
+  // clic în afara foii închide; pe foaie, nu
+  lb.addEventListener('click',e=>{ if(!view.contains(e.target)) close(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&lb.classList.contains('on')) close(); });
+}
+
+/* ─── banda cu temele caietului ─── */
+const TEME=['Audit 20 min cu arh. Alin Ionescu','Clarificare nevoi și dorințe','Alegerea terenului','Optimizare buget',
+ 'Alegerea constructorului','Alegerea sistemului de rezistență','Suprafață eficientizată'];
+function ticker(){
+  const u=$('#tick'); if(!u) return;
+  const row=TEME.map(n=>'<li>'+n+'</li>').join('');
+  u.innerHTML=row+row;
+  // bucla merge pe -50%, deci jumătatea benzii trebuie să acopere ecranul;
+  // cu opt teme nu o acoperă, așa că repetăm rândul în perechi
+  const latEcran=()=>u.parentElement.offsetWidth;
+  for(let i=0;i<7&&u.scrollWidth<latEcran()*2;i++) u.innerHTML+=row+row;
+  // aceeași viteză pe secundă, indiferent câte repetări au ieșit
+  u.style.animationDuration=Math.round(u.scrollWidth/2/62)+'s';
+}
+
+/* ─── macheta: plutire + înclinare după mouse, cerc cu parallax ─── */
+function bookMotion(){
+  const st=$('#bookstage'), bk=$('#book'), ci=$('.circle',st||document); if(!st||!bk) return;
+  if(!RM&&matchMedia('(hover:hover)').matches){
+    st.addEventListener('pointermove',e=>{
+      const r=st.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      bk.classList.remove('float');
+      bk.style.transform='rotateY('+(px*13)+'deg) rotateX('+(-py*11)+'deg) translateZ(24px)';
+      if(ci) ci.style.transform='translate('+(px*-16)+'px,'+(py*-14)+'px)';
+    });
+    st.addEventListener('pointerleave',()=>{ bk.style.transform=''; bk.classList.add('float');
+      if(ci) ci.style.transform=''; });
+  }
+  if(RM) return;
+  let raf=false;
+  addEventListener('scroll',()=>{ if(raf) return; raf=true; requestAnimationFrame(()=>{
+    const r=st.getBoundingClientRect();
+    if(ci&&!ci.style.transform&&r.bottom>0&&r.top<innerHeight)
+      ci.style.translate='0 '+((innerHeight/2-r.top-r.height/2)*.05).toFixed(1)+'px';
+    raf=false; }); },{passive:true});
+}
+
+/* ─── titluri care urcă din mască ─── */
+function headings(){
+  $$('h1 [data-split], h2').forEach(h=>{
+    if(h.dataset.lm) return; h.dataset.lm=1;
+    const parts=h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML=parts.map(t=>'<span class="ln-m"><span class="ln-i">'+t+'</span></span>').join('');
+    $$('.ln-i',h).forEach((l,i)=>l.style.transitionDelay=(i*95)+'ms');
+  });
+}
+
+/* ─── FAQ ─── */
+const FAQ=[
+['Cum programez cele 20 de minute?','Imediat după plată, pe pagina de confirmare, ai butonul de programare: îți alegi ziua și ora din calendarul lui Alin, iar discuția se ține online. Butonul se deschide în altă filă, deci pagina cu descărcarea caietului rămâne deschisă. Linkul îți vine și pe email, așa că nu îl pierzi.'],
+['Pot programa mai târziu, după ce completez caietul?','Nu. Rezervarea se face imediat după plată, din pagina de confirmare. Poți alege în calendar o zi mai încolo, ca să apuci să completezi capitolele 2 și 3 înainte de discuție, dar locul ți-l prinzi acum.'],
+['Dacă nu pot ajunge la ora programată?','Muți ora din același link de programare sau ne scrii la office@inhabitstudio.ro. Nu pierzi discuția.'],
+['Dacă nu vreau discuția, pierd ceva?','Nu. Planificatorul costă 250 lei, exact ca până acum; cele 20 de minute vin în plus, nu în preț. Îl descarci și îl folosești singur, fără nicio obligație.'],
+['Ce primesc de fapt?','<b>Claritate.</b> Concret: un PDF de 60 de pagini, format A4, cu nouă capitole — harta procesului în 16 pași, verificările pentru teren, 50 de întrebări pentru temă, foi cu caroiaj de 1 m², patru planșe de mobilier la scară, principiile caselor eficiente energetic, comparația a cinci sisteme constructive, tabelul de buget pe camere și capitolul despre ales constructorul.'],
+['Planificatorul este pentru tine dacă…','<ul><li>urmează să construiești prima casă;</li><li>încă îți cauți terenul;</li><li>ai terenul, dar nu știi cum să începi;</li><li>ai multe idei, dar încă nu formează o imagine coerentă;</li><li>construiești împreună cu partenerul și vreți să vă clarificați prioritățile;</li><li>vrei să înțelegi mai bine deciziile despre suprafață, orientare, eficiență și buget;</li><li>vrei să ajungi mai pregătit la arhitect.</li></ul>'],
+['Nu este pentru tine dacă…','<ul><li>cauți un proiect de casă gata făcut;</li><li>vrei un deviz exact;</li><li>cauți soluții tehnice finale, fără proiectare;</li><li>ești deja în faza de proiect tehnic și ai autorizația;</li><li>te aștepți ca un PDF să înlocuiască arhitectul, inginerul structurist, studiul geotehnic sau proiectele de specialitate.</li></ul>'],
+['Cum îl primesc?','Prin email, imediat după plată, și din pagina de confirmare. Îl descarci și rămâne la tine. Tot acolo ai și butonul de programare pentru cele 20 de minute.'],
+['Îmi trebuie deja teren?','Nu. Capitolul 1 e scris pentru etapa dinaintea cumpărării: ce verifici la teren și ce documente ceri înainte să semnezi.'],
+['Am deja arhitect. Îmi mai folosește?','Da, și scurtează munca amândurora. Cele 50 de întrebări, inventarul pe camere și tabelul de buget ajung la arhitect ca material de lucru. Discuția pornește de la cifre.'],
+['Înlocuiește proiectul de arhitectură?','Nu. Valorile și costurile din caiet sunt orientative și se adaptează la terenul tău, la localitate, la soluția constructivă și la reglementările din momentul proiectului. Proiectarea rămâne la arhitect, inginer structurist și proiectant de instalații.'],
+['Trebuie să printez ceva?','Doar dacă vrei. Planșele cu caroiaj și șabloanele de mobilier merg printate pe A3, ca dimensiunile să rămână la scară. Restul se citește pe ecran.'],
+['Cât durează să îl parcurg?','Capitolele se fac pe rând. Unele răspunsuri cer conversații în familie sau informații tehnice suplimentare, așa că e gândit ca să revii asupra lui.'],
+['Am o problemă cu fișierul.','Scrie la office@inhabitstudio.ro și îl retrimitem.']
+];
+function faq(){
+  const b=$('#faqbox'); if(!b) return;
+  FAQ.forEach((f,i)=>{ const d=document.createElement('details');
+    d.innerHTML='<summary>'+f[0]+'</summary><div class="a">'+f[1]+'</div>'; b.appendChild(d); });
+}
+
+/* ─── tilt + bară mobilă ─── */
+function extras(){
+  const w=$('#tilt');
+  if(w&&!RM&&matchMedia('(hover:hover)').matches){
+    const inr=$('.cover-in',w);
+    w.addEventListener('pointermove',e=>{ const r=w.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      inr.style.transition='transform .1s linear';
+      inr.style.transform='rotateY('+(px*8)+'deg) rotateX('+(-py*8)+'deg)'; });
+    w.addEventListener('pointerleave',()=>{ inr.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)'; inr.style.transform='none'; });
+  }
+}
+
+headings(); revs(); clip(); accord(); lightbox(); pagini(); zoom(); ticker(); faq();
+extras(); bookMotion(); reveals(); walk();
+if(RM) split();
+</script>
+</body>
+</html>

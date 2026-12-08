@@ -62,6 +62,13 @@
   }
 
   /* ── modificările: null = ascuns, altfel {html, stil, src, srcset, alt} ── */
+  /* `__adaugate` nu e un element, e lista blocurilor noi: buclele o sar */
+  function eCheie(k) { return k.charAt(0) !== '_'; }
+  function adaugate() {
+    if (!Array.isArray(schimbari.__adaugate)) schimbari.__adaugate = [];
+    return schimbari.__adaugate;
+  }
+
   function val(k) {
     var v = schimbari[k];
     if (v === null) return null;
@@ -150,6 +157,11 @@
     '.ed-b{font-weight:800}.ed-i{font-style:italic;font-family:Georgia,serif}',
     '.ed-u{text-decoration:underline;text-underline-offset:2px}',
 
+    '.ed-lat{width:100%;text-align:center}',
+    /* Blocul nou își ia lățimea din clasele vecinului, deci se îngustează
+       odată cu el pe telefon. Aici se rezolvă doar singurul lucru care l-ar
+       putea împinge peste margine: un cuvânt fără spații, un link lipit. */
+    '.ed-txt{overflow-wrap:break-word}',
     '.ed-cul{display:flex;flex-wrap:wrap;gap:5px}',
     '.ed-cul button{width:20px;height:20px;padding:0;border-radius:4px;',
     '  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}',
@@ -238,6 +250,8 @@
         '<button class="ed-ic ed-u" data-cmd="underline" title="Subliniat">U</button>' +
         '<button data-cmd="link" title="Pune un link">Link</button>' +
       '</div>' +
+      '<div class="ed-r"><button data-el="adauga" class="ed-lat">+ Text nou dedesubt</button></div>' +
+      '<div class="ed-r"><button data-el="curata" class="ed-lat">Înapoi la cum era</button></div>' +
       '<div class="ed-link">' +
         '<input type="url" placeholder="https://… sau #sectiune">' +
         '<button data-cmd="link-pune">OK</button>' +
@@ -306,6 +320,76 @@
   var lista = p.querySelector('.ed-lista');
 
   /* ── conturul care urmărește elementul ───────────────────────────── */
+  /* ── blocurile de text adăugate de client ────────────────────────── */
+  /* Se inserează ca frate al unui text care există deja, în același
+     container: își iau lățimea, fontul și pragurile de la vecini, deci sunt
+     responsive fără să știe nimic despre pagină. Fiecare are id propriu, ca
+     să rămână găsibil și după ce pagina se regenerează. */
+  /* Blocul nou primește clasele vecinului, ca să arate exact ca el: aceeași
+     lățime maximă, același font, aceleași praguri. Clasa de animație iese,
+     altfel ar rămâne invizibil: observatorul care o pornește a trecut demult. */
+  function claseleVecinului(langa) {
+    var din = (langa.className || '').split(/\s+/);
+    var out = [];
+    for (var i = 0; i < din.length; i++) {
+      var c = din[i];
+      if (!c || c === 'rv' || c === 'in' || c.indexOf('ed-') === 0) continue;
+      out.push(c);
+    }
+    out.push('ed-txt');
+    return out.join(' ');
+  }
+
+  function insereazaNoile() {
+    var lista = adaugate();
+    for (var i = 0; i < lista.length; i++) {
+      var a = lista[i];
+      if (!a || !a.id || document.getElementById(a.id)) continue;
+      var dupa = gaseste(a.dupa);
+      if (!dupa) continue;
+      var el = document.createElement(a.tag === 'li' ? 'li' : 'p');
+      el.id = a.id;
+      el.className = a.clasa || 'ed-txt';
+      el.innerHTML = a.html || '';
+      dupa.insertAdjacentElement('afterend', el);
+    }
+  }
+
+  function eNou(el) {
+    if (!el || !el.id) return null;
+    var lista = adaugate();
+    for (var i = 0; i < lista.length; i++) if (lista[i].id === el.id) return lista[i];
+    return null;
+  }
+
+  function adaugaText() {
+    var langa = inEditare || (tinta && eText(tinta) ? tinta : null);
+    if (!langa) { spune('apasă întâi pe textul sub care vrei unul nou'); return; }
+    if (inEditare) inchideEditarea();
+
+    var a = {
+      id: 'ed-' + Date.now().toString(36),
+      dupa: cheie(langa),
+      tag: langa.tagName === 'LI' ? 'li' : 'p',
+      clasa: claseleVecinului(langa),
+      html: 'Scrie aici.'
+    };
+    adaugate().push(a);
+    schimbari['#' + a.id] = { html: a.html };
+    insereazaNoile();
+    desen();
+    var el = document.getElementById(a.id);
+    if (el) { el.scrollIntoView({ block: 'center' }); editeaza(el); }
+  }
+
+  function stergeNou(a, el) {
+    var lista = adaugate();
+    lista.splice(lista.indexOf(a), 1);
+    delete schimbari['#' + a.id];
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    desen();
+  }
+
   var tinta = null;
   function marcheaza(el) {
     tinta = el;
@@ -329,20 +413,21 @@
 
   function desen() {
     var n = 0, k;
-    for (k in schimbari) if (schimbari.hasOwnProperty(k)) n++;
+    for (k in schimbari) if (schimbari.hasOwnProperty(k) && eCheie(k)) n++;
+    n += adaugate().length;
     elNr.textContent = n === 0 ? '' : n === 1 ? '1 modificare' : n + ' modificări';
     elSalv.disabled = JSON.stringify(schimbari) === initiale;
 
     var activ = !!inEditare;
     p.querySelectorAll('[data-cand=text] button, [data-cand=text] input').forEach(function (b) {
-      b.disabled = !activ;
+      b.disabled = !activ && b.dataset.el !== 'adauga';
     });
 
     elTinta.textContent = inEditare
       ? '<' + inEditare.tagName.toLowerCase() + '> ' + inEditare.textContent.trim().slice(0, 30)
       : mod === 'text' ? 'apasă pe un text'
       : mod === 'poza' ? 'apasă pe o poză'
-      : 'apasă pe ce vrei să dispară';
+      : 'apasă pe ce vrei să dispară (textele adăugate de tine se șterg de tot)';
 
     var st = stilCurent();
     arataPas('marime', MARIMI, st.fontSize, function (v) { return v === '' ? 'normal' : v.replace('em', '×'); });
@@ -416,8 +501,9 @@
       e.removeAttribute('data-ed-ascuns');
       e.classList.remove('ed-fantoma');
     });
+    insereazaNoile();
     for (var k in schimbari) {
-      if (!schimbari.hasOwnProperty(k)) continue;
+      if (!schimbari.hasOwnProperty(k) || !eCheie(k)) continue;
       var el = gaseste(k);
       if (!el) continue;
       var v = val(k);
@@ -460,7 +546,11 @@
     if (!tinta) return;
     ev.preventDefault(); ev.stopPropagation();
 
-    if (mod === 'ascunde') { schimbari[cheie(tinta)] = null; marcheaza(null); aplica(); return; }
+    if (mod === 'ascunde') {
+      var nou = eNou(tinta);
+      if (nou) { stergeNou(nou, tinta); marcheaza(null); return; }
+      schimbari[cheie(tinta)] = null; marcheaza(null); aplica(); return;
+    }
     if (mod === 'poza') { pozaTinta = tinta; alege.value = ''; alege.click(); return; }
     editeaza(tinta);
   }, true);
@@ -476,7 +566,16 @@
     var sel = window.getSelection(), rng = document.createRange();
     rng.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(rng);
     el.addEventListener('keydown', taste);
+    el.addEventListener('paste', lipeste);
     desen();
+  }
+
+  /* Lipitul aduce text curat. Altfel, un copy-paste din Word sau de pe un
+     site vine cu lățimi, tabele și fonturi care rup aranjarea pe telefon. */
+  function lipeste(e) {
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t.replace(/\s*\n\s*/g, ' '));
   }
 
   function taste(e) {
@@ -488,6 +587,7 @@
     var el = inEditare;
     if (!el) return;
     el.removeEventListener('keydown', taste);
+    el.removeEventListener('paste', lipeste);
     el.contentEditable = 'false';
     document.body.classList.remove('ed-cer-link');
     inEditare = null;
@@ -562,6 +662,18 @@
     var d = b.dataset;
 
     if (d.sens) { paseste(b.parentElement.dataset.pas, parseInt(d.sens, 10)); return; }
+
+    if (d.el === 'adauga') { adaugaText(); return; }
+
+    if (d.el === 'curata') {
+      peSelectie(function () { document.execCommand('removeFormat', false, null); });
+      var v0 = val(cheieCurenta) || {};
+      delete v0.stil;
+      if (inEditare) { inEditare.style.cssText = ''; inEditare.focus(); }
+      pune(cheieCurenta, v0);
+      desen();
+      return;
+    }
 
     if ('culoare' in d) { coloreaza(d.culoare); if (inEditare) inEditare.focus(); return; }
 

@@ -65,6 +65,15 @@ h1{color:var(--pe-umbra);margin:0;font-size:clamp(1.9rem,3.6vw,2.6rem)}
 .act.gol{color:var(--peach);background:transparent}
 .act.gol:hover{background:var(--peach);color:var(--ink)}
 
+.date{margin-top:.8rem;display:grid;gap:.6rem;max-width:22rem}
+.date label{display:grid;gap:.25rem;font-size:.82rem;color:var(--pe-umbra-3)}
+.date input{background:rgba(244,240,229,.07);border:1px solid var(--linie-umbra);
+  border-radius:var(--r-md);padding:.6rem .8rem;color:var(--pe-umbra);font:inherit;font-size:.95rem}
+.date input:focus{outline:none;border-color:var(--peach);background:rgba(244,240,229,.12)}
+.date button{justify-self:start;margin-top:.3rem;cursor:pointer;font:inherit}
+.date button[disabled]{opacity:.55;cursor:default}
+.raspuns{margin:.2rem 0 0;font-size:.86rem;color:var(--peach)}
+
 .mic-jos{margin:1.2rem 0 0;font-size:.86rem;color:var(--pe-umbra-3)}
 .mic-jos a{color:var(--pe-umbra-2)}
 
@@ -141,11 +150,21 @@ footer .jos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space
         <div class="pas">
           <b data-nr>03</b>
           <div>
-            <h2>De unde începi</h2>
-            <p>Cu harta deciziilor din Capitolul 0, ca să vezi în ce etapă ești, apoi cu cele
-              50 de întrebări din Capitolul 2.</p>
-            <p class="mic">Pentru Capitolul 3 îți trebuie foile printate pe A3, ca planșele și
-              șabloanele de mobilier să rămână la scară.</p>
+            <h2>Lasă-ne datele de contact</h2>
+            <p>Ca să te putem contacta pentru audit.</p>
+            <form class="date" id="date" novalidate>
+              <label>Nume complet
+                <input name="nume" type="text" autocomplete="name" required>
+              </label>
+              <label>E-mail
+                <input name="email" type="email" autocomplete="email" required>
+              </label>
+              <label>Telefon
+                <input name="telefon" type="tel" autocomplete="tel" required>
+              </label>
+              <button class="act plin" type="submit">Trimite datele</button>
+              <p class="raspuns" id="raspuns" role="status" hidden></p>
+            </form>
           </div>
         </div>
 
@@ -181,6 +200,9 @@ footer .jos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space
 var CONFIG = {
   campanie: true,
   auto: true,
+  /* Adresa web app-ului Apps Script care scrie în Google Sheet.
+     Cum se obține: vezi FORMULAR-GOOGLE-SHEET.md de lângă fișierul ăsta. */
+  sheet: '',
   calendly: 'https://calendly.com/office-inhabitstudio/audit-casa-ta-20min'
 };
 /* ═══════════════════════════════════════════════════════════════
@@ -276,6 +298,48 @@ var CONFIG = {
       }, 1800);   /* întâi vede pagina și butonul de descărcare, apoi calendarul */
     }
   }
+
+  /* datele de contact pentru audit pleacă spre Google Sheet.
+     Trimitem ca text simplu, fără preflight CORS: Apps Script răspunde
+     oricum opac, așa că nu citim răspunsul, doar confirmăm trimiterea. */
+  var form = document.getElementById('date');
+  if (form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var raspuns = document.getElementById('raspuns');
+    var buton = form.querySelector('button');
+    function spune(text){ if (raspuns) { raspuns.textContent = text; raspuns.hidden = false; } }
+
+    if (!form.nume.value.trim() || !form.email.value.trim() || !form.telefon.value.trim()) {
+      spune('Completează toate cele trei câmpuri.');
+      return;
+    }
+    if (!CONFIG.sheet) {
+      spune('Formularul nu e încă legat la Google Sheet.');
+      return;
+    }
+
+    buton.disabled = true;
+    spune('Se trimite…');
+    fetch(CONFIG.sheet, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        nume: form.nume.value.trim(),
+        email: form.email.value.trim(),
+        telefon: form.telefon.value.trim(),
+        comanda: nr || '',
+        trimis: new Date().toISOString()
+      })
+    }).then(function(){
+      form.querySelectorAll('label').forEach(function(l){ l.hidden = true; });
+      buton.hidden = true;
+      spune('Mulțumim. Te contactăm pentru audit.');
+    }).catch(function(){
+      buton.disabled = false;
+      spune('Nu s-au putut trimite. Scrie-ne la office@inhabitstudio.ro.');
+    });
+  });
 
   /* pașii se renumerotează singuri, ca să nu rămână goluri */
   var i = 0;

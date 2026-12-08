@@ -1,10 +1,11 @@
-/* Editorul de pagină pentru Alin.
+/* Editorul de pagină pentru client.
  *
- * Se încarcă doar cu ?editor în adresă. Lasă clientul să schimbe textele și
- * să ascundă blocuri, direct pe pagina live. Nu atinge fișierul HTML:
- * modificările se țin separat, în continut.js, și se aplică la fiecare
- * încărcare. Dacă pagina se regenerează din build_audit.py, modificările
- * rămân în picioare.
+ * Se încarcă doar când adresa are ?editor=<jeton>, iar jetonul vine de la
+ * panoul agenției și e semnat. Lasă clientul să schimbe textele, să înlocuiască
+ * pozele și să ascundă blocuri, direct pe situl live.
+ *
+ * Nu atinge fișierul HTML: modificările se țin separat, în continut.js, și se
+ * aplică la fiecare încărcare. Pagina poate fi regenerată oricând.
  */
 (function () {
   'use strict';
@@ -12,8 +13,18 @@
   window.__editorPornit = true;
 
   var S = window.EDITOR_CONFIG || {};
-  var SALVARE = S.salvare || 'salveaza.php';
-  var PAROLA = (location.search.match(/[?&]editor=([^&]*)/) || [])[1] || '';
+  var API = S.api || 'editor/api.php';
+  var cheie = window.CHEI.cheie, gaseste = window.CHEI.gaseste;
+
+  /* jetonul iese imediat din bara de adrese: rămâne doar în memorie, ca să
+     nu ajungă în istoric, în bookmarkuri sau într-un link trimis mai departe */
+  var JETON = (location.search.match(/[?&]editor=([^&]*)/) || [])[1] || '';
+  JETON = decodeURIComponent(JETON);
+  try {
+    var curat = location.search.replace(/([?&])editor=[^&]*(&|$)/, '$1').replace(/[?&]$/, '');
+    history.replaceState(null, '', location.pathname + curat + location.hash);
+  } catch (e) { }
+
   var schimbari = Object.assign({}, window.CONTINUT || {});
   if (S.demo) {
     try {
@@ -24,11 +35,9 @@
   var initiale = JSON.stringify(schimbari);
   var mod = 'text';
 
-  var cheie = window.CHEI.cheie, gaseste = window.CHEI.gaseste;
-
-  /* ── ce se poate edita: elemente care conțin doar text și marcaje în linie ── */
+  /* ── ce se poate atinge, pe fiecare mod ──────────────────────────── */
   var TEXT = 'h1,h2,h3,h4,h5,h6,p,li,a,button,figcaption,td,th,blockquote,summary,dt,dd,label';
-  var INLINE = { B:1, I:1, EM:1, STRONG:1, SPAN:1, A:1, BR:1, SMALL:1, SUP:1, SUB:1, U:1, MARK:1, CODE:1 };
+  var INLINE = { B: 1, I: 1, EM: 1, STRONG: 1, SPAN: 1, A: 1, BR: 1, SMALL: 1, SUP: 1, SUB: 1, U: 1, MARK: 1, CODE: 1 };
 
   function eText(el) {
     if (!el.matches(TEXT)) return false;
@@ -36,13 +45,14 @@
       if (!INLINE[el.children[i].tagName]) return false;
     return el.textContent.trim().length > 0;
   }
-
-  /* ── ce se poate ascunde: blocuri, nu litere ─────────────────────── */
+  function ePoza(el) { return el.tagName === 'IMG'; }
   function eBloc(el) {
-    if (el.closest('.ed-bara, .ed-ajutor')) return false;
     if (el === document.body || el.tagName === 'HTML') return false;
     var r = el.getBoundingClientRect();
     return r.width > 24 && r.height > 12;
+  }
+  function potrivit(el) {
+    return mod === 'text' ? eText(el) : mod === 'poza' ? ePoza(el) : eBloc(el);
   }
 
   /* ── interfața ───────────────────────────────────────────────────── */
@@ -63,12 +73,12 @@
     '.ed-bara .ed-stare{padding:0 .5rem;font-size:12px;color:rgba(244,240,229,.55);white-space:nowrap}',
     '[data-ed-tinta]{outline:2px solid #E8836B;outline-offset:3px;cursor:text}',
     'body.ed-ascunde [data-ed-tinta]{cursor:pointer;outline-color:#c0392b}',
+    'body.ed-poza [data-ed-tinta]{cursor:copy;outline-color:#4a7c8c}',
     '[contenteditable=true]{outline:2px solid #E8836B;outline-offset:3px;background:rgba(232,131,107,.08)}',
-    '.ed-fantoma{outline:1px dashed rgba(192,57,43,.6);outline-offset:2px;opacity:.28;',
-    '  position:relative;cursor:pointer}',
+    '.ed-fantoma{outline:1px dashed rgba(192,57,43,.6);outline-offset:2px;opacity:.28;cursor:pointer}',
     '.ed-ajutor{position:fixed;left:50%;bottom:4.4rem;transform:translateX(-50%);z-index:2147483000;',
     '  background:rgba(29,27,24,.94);color:rgba(244,240,229,.8);padding:.4rem .7rem;border-radius:8px;',
-    '  font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif;max-width:min(92vw,30rem);text-align:center}'
+    '  font:400 12px/1.4 ui-sans-serif,system-ui,sans-serif;max-width:min(92vw,32rem);text-align:center}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -76,6 +86,7 @@
   bara.className = 'ed-bara';
   bara.innerHTML =
     '<button data-mod="text" aria-pressed="true">Text</button>' +
+    '<button data-mod="poza" aria-pressed="false">Poze</button>' +
     '<button data-mod="ascunde" aria-pressed="false">Ascunde</button>' +
     '<span class="ed-sep"></span>' +
     '<span class="ed-stare"></span>' +
@@ -87,45 +98,48 @@
   ajutor.className = 'ed-ajutor';
   document.body.appendChild(ajutor);
 
+  var alege = document.createElement('input');
+  alege.type = 'file';
+  alege.accept = 'image/jpeg,image/png,image/webp,image/avif';
+  alege.style.display = 'none';
+  document.body.appendChild(alege);
+
   var stare = bara.querySelector('.ed-stare');
   var butonSalv = bara.querySelector('.ed-salv');
 
-  function numar() {
-    var n = 0; for (var k in schimbari) if (schimbari.hasOwnProperty(k)) n++;
-    return n;
-  }
   function desen() {
-    var n = numar(), murdar = JSON.stringify(schimbari) !== initiale;
+    var n = 0, k;
+    for (k in schimbari) if (schimbari.hasOwnProperty(k)) n++;
     stare.textContent = n === 0 ? 'nicio modificare' : n === 1 ? '1 modificare' : n + ' modificări';
-    butonSalv.disabled = !murdar;
-    ajutor.textContent = mod === 'text'
-      ? 'Apasă pe un text ca să-l schimbi. Enter sau clic în altă parte îl închide.'
-      : 'Apasă pe ce vrei să dispară de pe pagină. Apasă din nou pe urma lui ca să revină.';
+    butonSalv.disabled = JSON.stringify(schimbari) === initiale;
+    ajutor.textContent =
+      mod === 'text' ? 'Apasă pe un text ca să-l schimbi. Enter sau clic în altă parte îl închide.' :
+      mod === 'poza' ? 'Apasă pe o poză și alege alta de pe calculator. JPG, PNG sau WEBP, până în 8 MB.' :
+                       'Apasă pe ce vrei să dispară. Apasă din nou pe urma lui ca să revină.';
   }
 
   /* ── aplicarea modificărilor pe pagină ───────────────────────────── */
   function aplica() {
-    var el, k;
     document.querySelectorAll('[data-ed-ascuns]').forEach(function (e) {
       e.removeAttribute('data-ed-ascuns');
       e.classList.remove('ed-fantoma');
-      e.style.display = e.dataset.edDisplay || '';
-      delete e.dataset.edDisplay;
     });
-    for (k in schimbari) {
+    for (var k in schimbari) {
       if (!schimbari.hasOwnProperty(k)) continue;
-      el = gaseste(k);
+      var el = gaseste(k);
       if (!el) continue;
       if (schimbari[k] === null) {
         el.setAttribute('data-ed-ascuns', '');
         el.classList.add('ed-fantoma');
-      } else {
+      } else if (typeof schimbari[k] === 'string') {
         el.innerHTML = schimbari[k];
+      } else {
+        for (var a in schimbari[k])
+          if (schimbari[k].hasOwnProperty(a)) el.setAttribute(a, schimbari[k][a]);
       }
     }
     desen();
   }
-
 
   /* ── evidențierea la trecerea cu mausul ──────────────────────────── */
   var tinta = null;
@@ -140,12 +154,9 @@
     if (document.querySelector('[contenteditable=true]')) return;
     var el = ev.target;
     if (el.closest('.ed-bara, .ed-ajutor')) { marcheaza(null); return; }
-    if (mod === 'text') {
-      while (el && el !== document.body && !eText(el)) el = el.parentElement;
-      marcheaza(el && el !== document.body ? el : null);
-    } else {
-      marcheaza(eBloc(el) ? el : null);
-    }
+    if (mod === 'ascunde') { marcheaza(eBloc(el) ? el : null); return; }
+    while (el && el !== document.body && !potrivit(el)) el = el.parentElement;
+    marcheaza(el && el !== document.body ? el : null);
   }, true);
 
   /* ── clic ────────────────────────────────────────────────────────── */
@@ -167,8 +178,12 @@
       aplica();
       return;
     }
+    if (mod === 'poza') { cerePoza(tinta); return; }
+    editeaza(tinta);
+  }, true);
 
-    var el = tinta, k = cheie(el), original = el.innerHTML;
+  function editeaza(el) {
+    var k = cheie(el), original = el.innerHTML;
     marcheaza(null);
     el.contentEditable = 'true';
     el.focus();
@@ -181,7 +196,7 @@
       el.removeEventListener('keydown', taste);
       var nou = el.innerHTML.trim();
       if (nou === '') { el.innerHTML = original; desen(); return; }
-      if (nou === original) { delete schimbari[k]; } else { schimbari[k] = nou; }
+      if (nou === original) delete schimbari[k]; else schimbari[k] = nou;
       desen();
     }
     function taste(e) {
@@ -190,7 +205,40 @@
     }
     el.addEventListener('blur', gata);
     el.addEventListener('keydown', taste);
-  }, true);
+  }
+
+  /* ── poze ────────────────────────────────────────────────────────── */
+  var pozaTinta = null;
+  function cerePoza(img) { pozaTinta = img; alege.value = ''; alege.click(); }
+
+  alege.addEventListener('change', function () {
+    var f = alege.files && alege.files[0];
+    if (!f || !pozaTinta) return;
+    if (f.size > 8 * 1024 * 1024) { stare.textContent = 'poza e prea mare (peste 8 MB)'; return; }
+
+    if (S.demo) {
+      var cit = new FileReader();
+      cit.onload = function () {
+        schimbari[cheie(pozaTinta)] = { src: cit.result, srcset: '' };
+        aplica();
+      };
+      cit.readAsDataURL(f);
+      return;
+    }
+
+    var date = new FormData();
+    date.append('jeton', JETON);
+    date.append('poza', f);
+    stare.textContent = 'se încarcă poza…';
+    fetch(API + '?ce=poza', { method: 'POST', body: date })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { stare.textContent = j.mesaj || 'poza nu s-a încărcat'; return; }
+        schimbari[cheie(pozaTinta)] = { src: j.adresa, srcset: '' };
+        aplica();
+      })
+      .catch(function () { stare.textContent = 'serverul nu răspunde'; });
+  });
 
   /* ── bara ────────────────────────────────────────────────────────── */
   bara.addEventListener('click', function (ev) {
@@ -199,6 +247,7 @@
     if (b.dataset.mod) {
       mod = b.dataset.mod;
       document.body.classList.toggle('ed-ascunde', mod === 'ascunde');
+      document.body.classList.toggle('ed-poza', mod === 'poza');
       bara.querySelectorAll('[data-mod]').forEach(function (x) {
         x.setAttribute('aria-pressed', String(x.dataset.mod === mod));
       });
@@ -206,11 +255,7 @@
       desen();
       return;
     }
-    if (b.classList.contains('ed-anul')) {
-      schimbari = JSON.parse(initiale);
-      location.reload();
-      return;
-    }
+    if (b.classList.contains('ed-anul')) { schimbari = JSON.parse(initiale); location.reload(); return; }
     if (b.classList.contains('ed-salv')) salveaza();
   });
 
@@ -218,8 +263,8 @@
     butonSalv.disabled = true;
     stare.textContent = 'se salvează…';
 
-    /* previzualizarea de pe GitHub Pages n-are server: modificările rămân
-       doar în browserul celui care le face, ca să poată încerca editorul */
+    /* previzualizarea n-are server: modificările rămân în browserul celui
+       care le face, ca editorul să se poată încerca */
     if (S.demo) {
       try { localStorage.setItem('ed-' + (S.pagina || location.pathname), JSON.stringify(schimbari)); } catch (e) { }
       initiale = JSON.stringify(schimbari);
@@ -228,16 +273,12 @@
       return;
     }
 
-    fetch(SALVARE, {
+    fetch(API + '?ce=salveaza', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        parola: decodeURIComponent(PAROLA),
-        pagina: S.pagina || location.pathname,
-        schimbari: schimbari
-      })
+      body: JSON.stringify({ jeton: JETON, pagina: S.pagina || 'index', schimbari: schimbari })
     }).then(function (r) {
-      return r.json().catch(function () { return { ok: r.ok }; });
+      return r.json().catch(function () { return { ok: false, mesaj: 'răspuns neînțeles' }; });
     }).then(function (j) {
       if (!j.ok) { stare.textContent = j.mesaj || 'nu s-a salvat'; butonSalv.disabled = false; return; }
       initiale = JSON.stringify(schimbari);

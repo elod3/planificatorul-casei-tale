@@ -23,7 +23,10 @@
     for (var k in C) {
       if (!C.hasOwnProperty(k) || C[k] === null) continue;
       var el = window.CHEI.gaseste(k);
-      if (el) el.innerHTML = C[k];
+      if (!el) continue;
+      if (typeof C[k] === 'string') { el.innerHTML = C[k]; continue; }
+      /* obiect = atribute schimbate, pentru poze */
+      for (var a in C[k]) if (C[k].hasOwnProperty(a)) el.setAttribute(a, C[k][a]);
     }
   }
   if (document.readyState === 'loading')

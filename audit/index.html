@@ -1419,7 +1419,7 @@ if(RM) split();
   /* editorul se încarcă doar cu ?editor=<parolă> în adresă */
   if (location.search.indexOf('editor=') > -1) {
     window.EDITOR_CONFIG = {
-      salvare: 'editor/salveaza.php',
+      api: 'editor/api.php',
       pagina: 'audit',
       /* previzualizarea n-are server: modificările rămân în browser */
       demo: location.hostname.indexOf('github.io') > -1

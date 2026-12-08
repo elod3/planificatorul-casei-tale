@@ -96,6 +96,9 @@ footer .jos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space
   .coloana{width:100%}
 }
 </style>
+<script src="editor/chei.js"></script>
+<script src="editor/continut.js"></script>
+<script src="editor/aplica.js"></script>
 </head>
 <body>
 
@@ -360,6 +363,15 @@ var CONFIG = {
     history.replaceState(null, '', location.pathname);
   }
 })();
+</script>
+<script>
+  /* editorul se încarcă doar cu ?editor=<jeton> în adresă */
+  if (location.search.indexOf('editor=') > -1) {
+    window.EDITOR_CONFIG = { api: 'editor/api.php', pagina: 'multumim' };
+    var se = document.createElement('script');
+    se.src = 'editor/editor.js';
+    document.body.appendChild(se);
+  }
 </script>
 </body>
 </html>

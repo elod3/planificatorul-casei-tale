@@ -25,8 +25,12 @@
       var el = window.CHEI.gaseste(k);
       if (!el) continue;
       if (typeof C[k] === 'string') { el.innerHTML = C[k]; continue; }
-      /* obiect = atribute schimbate, pentru poze */
-      for (var a in C[k]) if (C[k].hasOwnProperty(a)) el.setAttribute(a, C[k][a]);
+      var v = C[k];
+      if (typeof v.html === 'string') el.innerHTML = v.html;
+      if (typeof v.stil === 'string') el.style.cssText = v.stil;
+      if (typeof v.src === 'string') el.setAttribute('src', v.src);
+      if (typeof v.srcset === 'string') el.setAttribute('srcset', v.srcset);
+      if (typeof v.alt === 'string') el.setAttribute('alt', v.alt);
     }
   }
   if (document.readyState === 'loading')

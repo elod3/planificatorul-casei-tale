@@ -72,6 +72,7 @@ h1{color:var(--pe-umbra);margin:0;font-size:clamp(1.9rem,3.6vw,2.6rem)}
 .date input:focus{outline:none;border-color:var(--peach);background:rgba(244,240,229,.12)}
 .date button{justify-self:start;margin-top:.3rem;cursor:pointer;font:inherit}
 .date button[disabled]{opacity:.55;cursor:default}
+.capcana{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .raspuns{margin:.2rem 0 0;font-size:.86rem;color:var(--peach)}
 
 .mic-jos{margin:1.2rem 0 0;font-size:.86rem;color:var(--pe-umbra-3)}
@@ -162,6 +163,7 @@ footer .jos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space
               <label>Telefon
                 <input name="telefon" type="tel" autocomplete="tel" required>
               </label>
+              <input class="capcana" name="adresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
               <button class="act plin" type="submit">Trimite datele</button>
               <p class="raspuns" id="raspuns" role="status" hidden></p>
             </form>
@@ -200,9 +202,10 @@ footer .jos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space
 var CONFIG = {
   campanie: true,
   auto: true,
-  /* Adresa web app-ului Apps Script care scrie în Google Sheet.
-     Cum se obține: vezi FORMULAR-GOOGLE-SHEET.md de lângă fișierul ăsta. */
-  sheet: '',
+  /* Scriptul de pe serverul lor care îi trimite lui Alin datele pe email.
+     Fișierul e audit-contact.php; pe pagina adevărată, pe același domeniu,
+     ajunge '/audit-contact.php'. Vezi FORMULAR-CONTACT.md. */
+  endpoint: '',
   calendly: 'https://calendly.com/office-inhabitstudio/audit-casa-ta-20min'
 };
 /* ═══════════════════════════════════════════════════════════════
@@ -299,9 +302,9 @@ var CONFIG = {
     }
   }
 
-  /* datele de contact pentru audit pleacă spre Google Sheet.
-     Trimitem ca text simplu, fără preflight CORS: Apps Script răspunde
-     oricum opac, așa că nu citim răspunsul, doar confirmăm trimiterea. */
+  /* datele de contact pentru audit pleacă spre scriptul de pe serverul lor,
+     care îi trimite email lui Alin și ține o copie în CSV. Răspunsul chiar
+     se citește, deci confirmarea pe care o vede omul e adevărată. */
   var form = document.getElementById('date');
   if (form) form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -313,28 +316,30 @@ var CONFIG = {
       spune('Completează toate cele trei câmpuri.');
       return;
     }
-    if (!CONFIG.sheet) {
-      spune('Formularul nu e încă legat la Google Sheet.');
+    if (!CONFIG.endpoint) {
+      spune('Formularul nu e încă legat la server.');
       return;
     }
 
     buton.disabled = true;
     spune('Se trimite…');
-    fetch(CONFIG.sheet, {
+    fetch(CONFIG.endpoint, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         nume: form.nume.value.trim(),
         email: form.email.value.trim(),
         telefon: form.telefon.value.trim(),
-        comanda: nr || '',
-        trimis: new Date().toISOString()
+        adresa: form.adresa.value,          /* capcana: omul o lasă goală */
+        comanda: nr || ''
       })
-    }).then(function(){
+    }).then(function(r){
+      return r.json().catch(function(){ return { ok: r.ok }; });
+    }).then(function(j){
+      if (!j.ok) { buton.disabled = false; spune(j.mesaj || 'Nu s-au putut trimite.'); return; }
       form.querySelectorAll('label').forEach(function(l){ l.hidden = true; });
       buton.hidden = true;
-      spune('Mulțumim. Te contactăm pentru audit.');
+      spune(j.mesaj || 'Mulțumim. Te contactăm pentru audit.');
     }).catch(function(){
       buton.disabled = false;
       spune('Nu s-au putut trimite. Scrie-ne la office@inhabitstudio.ro.');

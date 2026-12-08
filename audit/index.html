@@ -679,6 +679,16 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
 .gresi li span{display:block;margin-top:.22rem;font-weight:400;font-size:.92rem;line-height:1.5;
   color:var(--ink-3)}
 
+/* harta stă sub subtitlu, pe toată lățimea */
+.map-grid{display:block}
+.map-img{margin:1.8rem 0 0}
+.map-grid .gresi{margin-top:1.8rem}
+
+/* numele ofertei, deasupra butonului de cumpărare */
+.hero-oferta{margin:1.7rem 0 .5rem;font-family:Poppins,sans-serif;font-weight:700;font-size:.95rem;
+  color:var(--ink)}
+.hero-cta{margin-top:.6rem}
+
 /* citatul lui Alin curge mai departe din paragraf, fără linia roșie */
 .person .motto{font-family:inherit;font-weight:400;font-size:.85rem;line-height:1.5;
   color:var(--ink-2);border-left:0;padding-left:0;margin-top:.5rem}
@@ -706,6 +716,7 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
       <h1><span data-split>Decizii care îți salvează<br>zeci de mii de euro.</span></h1>
       <p class="hero-sub rv">Sunt <b>arh. Alin Ionescu</b> și ajut familiile care își doresc o casă
         construită pe nevoile lor, sănătoasă și eficientă energetic, ca să salveze timp și bani.</p>
+      <p class="hero-oferta rv">Audit 20 min + Planificatorul Casei Tale</p>
       <div class="hero-cta rv">
         <a class="btn btn-primary" href="#pret" data-buy>Cumpără · <span data-pret>250 lei</span></a>
         <a class="btn btn-ghost lift" href="#pret">Ce primești</a>
@@ -782,6 +793,7 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
         <h2 class="rv" style="margin-bottom:1.4rem">Harta de la idei<br>la mutare.</h2>
         <p class="lede rv">Am structurat tot procesul în 16 pași care, luați în ordinea corectă,
           te vor feri de următoarele greșeli costisitoare:</p>
+      <figure class="map-img rv" id="mapimg"><img src="https://planificator.inhabitstudio.ro/assets/img/harta-16-pasi.webp" alt="Harta celor 16 etape ale construirii casei, din Planificatorul Casei Tale" loading="lazy"></figure>
         <ul class="gresi">
           <li class="rv">Cumperi terenul fără să ceri certificatul de urbanism.
             <span>Afli după aceea că nu ai voie cu etaj sau că nu ai apă și curent la stradă.</span></li>
@@ -795,7 +807,6 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
             <span>Sufrageria ajunge spre nord, iar geamurile mari dau spre drum.</span></li>
         </ul>
       </div>
-      <figure class="map-img rv" id="mapimg"><img src="https://planificator.inhabitstudio.ro/assets/img/harta-16-pasi.webp" alt="Harta celor 16 etape ale construirii casei, din Planificatorul Casei Tale" loading="lazy"></figure>
     </div>
 
     <div class="mid-cta rv">

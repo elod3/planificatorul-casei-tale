@@ -11,6 +11,9 @@
 <meta property="og:image" content="https://audit.inhabitstudio.ro/assets/img/og-audit.jpg">
 <meta property="og:url" content="https://audit.inhabitstudio.ro/">
 <meta property="og:type" content="website">
+<script src="editor/chei.js"></script>
+<script src="editor/continut.js"></script>
+<script src="editor/aplica.js"></script>
 <title>Audit 20 min + Planificator · arh. Alin Ionescu</title>
 <link rel="icon" type="image/png" href="https://planificator.inhabitstudio.ro/assets/img/buildwise-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1410,6 +1413,21 @@ function extras(){
 headings(); revs(); clip(); accord(); lightbox(); pagini(); zoom(); ticker(); faq();
 extras(); bookMotion(); reveals(); walk();
 if(RM) split();
+</script>
+
+<script>
+  /* editorul se încarcă doar cu ?editor=<parolă> în adresă */
+  if (location.search.indexOf('editor=') > -1) {
+    window.EDITOR_CONFIG = {
+      salvare: 'editor/salveaza.php',
+      pagina: 'audit',
+      /* previzualizarea n-are server: modificările rămân în browser */
+      demo: location.hostname.indexOf('github.io') > -1
+    };
+    var se = document.createElement('script');
+    se.src = 'editor/editor.js';
+    document.body.appendChild(se);
+  }
 </script>
 </body>
 </html>

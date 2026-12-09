@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://audit.inhabitstudio.ro/">
 <meta property="og:type" content="website">
 <script src="editor/chei.js"></script>
-<script src="editor/continut.js"></script>
+<script src="editor/continut-audit.js"></script>
 <script src="editor/aplica.js"></script>
 <title>Audit 20 min + Planificator · arh. Alin Ionescu</title>
 <link rel="icon" type="image/png" href="https://planificator.inhabitstudio.ro/assets/img/buildwise-mark.png">
@@ -697,8 +697,60 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
 :root{--subtitlu:clamp(1.05rem,1.5vw,1.2rem)}
 .ce-audit h3,.keeps-h,.foaie-t{font-size:var(--subtitlu)}
 
-/* exemplul cu banii, mutat sub „8 din 10 familii” */
-.bud-ex{max-width:60ch}
+/* exemplul cu banii, mutat sub „8 din 10 familii”: titlul are nevoie de aer
+   sub el, altfel cifra se lipește de titlu și se citesc ca un bloc */
+.bud-ex{max-width:60ch;margin-top:1.7rem}
+
+/* ── bara de autoritate, sub hero ─────────────────────────────────────
+   Patru fapte verificabile, nu adjective. Stau pe un rând, despărțite de
+   linii, ca un cartuș de planșă. */
+.sec-autoritate{padding-top:0;padding-bottom:0}
+.autoritate{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  list-style:none;margin:0;padding:1.5rem 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.autoritate li{padding:0 1.4rem;border-left:1px solid var(--line)}
+.autoritate li:first-child{border-left:0;padding-left:0}
+.autoritate b{display:block;font-family:Poppins,sans-serif;font-weight:700;
+  font-size:1.15rem;line-height:1.2;letter-spacing:-.01em}
+.autoritate span{display:block;margin-top:.3rem;font-size:.86rem;line-height:1.4;
+  color:var(--ink-3)}
+@media (max-width:860px){
+  .autoritate{grid-template-columns:1fr 1fr;gap:1.2rem 0;padding:1.3rem 0}
+  .autoritate li:nth-child(odd){border-left:0;padding-left:0}
+}
+
+/* ── „te regăsești aici?” ─────────────────────────────────────────────
+   Situațiile se citesc ca o listă de bifat, nu ca o reclamă: fiecare rând
+   e o propoziție pe care omul fie o recunoaște, fie o sare. */
+#situatii .lede{max-width:62ch;margin-top:1.3rem}
+.situatii{list-style:none;margin:2rem 0 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:.7rem 2.4rem;max-width:72rem}
+.situatii li{position:relative;padding:.55rem 0 .55rem 1.6rem;
+  font-size:1rem;line-height:1.5;color:var(--ink-2);
+  border-bottom:1px solid var(--line-2)}
+.situatii li::before{content:"";position:absolute;left:0;top:1.05rem;
+  width:9px;height:9px;border:1.5px solid var(--brand-deep);border-radius:2px}
+.situatii-fin{margin-top:2rem;max-width:60ch;font-size:1.05rem;line-height:1.6;
+  color:var(--ink-2)}
+@media (max-width:760px){.situatii{grid-template-columns:1fr;gap:0}}
+
+/* ── cerute de Alisa: grila mai discretă, fără halou pe butoane ───────── */
+body::before{opacity:.45}
+.btn-primary{box-shadow:0 2px 10px rgba(213,65,37,.18)}
+.btn-primary:hover{box-shadow:0 4px 16px rgba(213,65,37,.26)}
+
+/* ── pe telefon, butonul de cumpărare rămâne la îndemână ─────────────── */
+.cta-fix{display:none}
+@media (max-width:760px){
+  .cta-fix{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    align-items:center;justify-content:space-between;gap:.8rem;
+    padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom));
+    background:var(--paper-2);border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(31,26,18,.08)}
+  .cta-fix span{font-family:Poppins,sans-serif;font-weight:700;font-size:1.05rem}
+  .cta-fix .btn{margin:0;padding:.7rem 1.1rem;font-size:.95rem}
+  body{padding-bottom:4.6rem}
+}
 
 /* harta rămâne la mărimea ei, fără alb întins în dreapta */
 .map-img{margin:1.8rem 0 0;max-width:46rem}
@@ -719,7 +771,6 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
   <div class="dim" hidden></div><div class="dimtx" hidden></div>
 </div>
 
-<div class="bw-top"><div class="bw-top__in"><div class="bw-top__brand"><svg viewBox="30 18 105 118" aria-hidden="true" fill="none" stroke-width="8.5" stroke-linecap="round"><mask id="bwm"><rect x="0" y="0" width="160" height="160" fill="#fff"/><path d="M43 65 84 37l40 29v94H43z" fill="#000"/></mask><circle cx="49" cy="56" r="29" fill="#E2B017" mask="url(#bwm)"/><path stroke="#E2B017" d="M43 82V106q0 7 7 7H89q7 0 7-7V85a11.5 11.5 0 0 0-23 0v43M74 44l6-5q4-2 8 0l32 22q4 3 4 9v43"/><path stroke="#fff" stroke-linecap="butt" d="M74 44 47 62q-4 3-4 8v12"/></svg><span>BUILDWISE</span></div><nav aria-label="Meniu"><a href="https://calculator.inhabitstudio.ro/">Calculator</a><a href="https://inhabitstudio.ro/minicurs/">Minicurs</a><a href="https://planificator.inhabitstudio.ro/" aria-current="page">Planificator</a><a href="https://inhabitstudio.ro/servicii-de-consultanta/">Consultanță</a><a href="https://buildwise-course.thinkific.com/collections">Seminarii</a></nav></div></div>
 
 <main>
 
@@ -757,10 +808,21 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
   <div class="wrap stage ticker rv" aria-hidden="true"><ul id="tick"></ul></div>
 </section>
 
+<section class="sec sec-autoritate" id="autoritate">
+  <div class="wrap stage">
+    <ul class="autoritate">
+      <li class="rv"><b>12 ani</b><span>de experiență în arhitectură</span></li>
+      <li class="rv"><b>Passive House</b><span>arhitecți certificați de institut</span></li>
+      <li class="rv"><b>Sute de familii</b><span>îndrumate prin Buildwise</span></li>
+      <li class="rv"><b>SHARE 2024</b><span>proiect premiat pentru eficiență energetică</span></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ════════ 2 · DESCRIERE VIS ════════ -->
 <section class="sec" id="vis">
   <div class="wrap stage">
-    <h2 class="rv">Cum te va ajuta.</h2>
+    <h2 class="rv">Cum te va ajuta:</h2>
     <ul class="castig">
       <li class="rv">O să salvezi metri pătrați inutili în proiectare, care îți vor economisi
         zeci de mii de euro în execuție.</li>
@@ -778,9 +840,28 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
       <h3>Ce înseamnă auditul</h3>
       <p>Analizăm situația ta actuală și îți ofer următorii pași pentru realizarea corectă
         a casei tale.</p>
-      <p><b>Nu este o consultanță</b>, ci o întâlnire de cunoaștere și de prezentare a variantelor
-        de lucru împreună.</p>
+      <p><b>Nu este o sesiune de consultanță</b>, ci o întâlnire de cunoaștere și de prezentare
+        a variantelor de lucru împreună.</p>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="situatii">
+  <div class="wrap stage">
+    <h2 class="rv">Îți dorești o casă în care să te bucuri de confort,<br>fără să investești mai mult decât e nevoie?</h2>
+    <p class="lede rv">Construirea unei case înseamnă sute de decizii, iar fiecare dintre
+      ele îți poate muta bugetul, confortul și felul în care trăiești acolo zece ani de
+      acum încolo. Poate te regăsești aici:</p>
+    <ul class="situatii">
+      <li class="rv">Nu știi cum să estimezi realist cât te costă casa.</li>
+      <li class="rv">Nu ai claritate asupra etapelor și a ordinii lor.</li>
+      <li class="rv">Ți-e teamă că vei depăși bugetul pe care ți l-ai propus.</li>
+      <li class="rv">Nu știi ce suprafață e suficientă pentru familia ta.</li>
+      <li class="rv">Primești recomandări care se contrazic despre materiale și sisteme.</li>
+      <li class="rv">Ai început deja proiectarea, dar nu ești sigur că deciziile sunt bune.</li>
+    </ul>
+    <p class="situatii-fin rv">Nu trebuie să devii specialist în construcții ca să ai o casă
+      bine făcută. Trebuie doar să știi <b>ce decizii ai de luat, când și ce schimbă fiecare</b>.</p>
   </div>
 </section>
 
@@ -791,8 +872,9 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
     <p class="lede rv bud-ex">Un metru pătrat neoptimizat te costă în execuție 1.500 de euro.
       La o familie am reușit să optimizăm 29 m² din configurația holurilor și amplasarea
       scării, deci a salvat aproximativ 45.000 de euro.</p>
-    <p class="lede rv bud-intro">Numărul și dimensiunea camerelor decid suprafața casei, iar
-      suprafața decide bugetul. <strong>De câți metri pătrați ai nevoie ca să locuiești bine?</strong></p>
+    <p class="lede rv bud-intro">Din etapa de proiectare putem salva cele mai multe costuri
+      pentru casa ta, <strong>optimizând numărul de metri pătrați, fără să pierdem din senzația
+      de spațiu</strong>.</p>
   </div>
 </section>
 
@@ -879,7 +961,9 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
           <li>ce piese de mobilier și echipamente trebuie integrate;</li>
           <li>ce întrebări trebuie puse despre teren;</li>
           <li>ce nivel de eficiență energetică urmărești;</li>
-          <li>ce sistem constructiv să alegi.</li>
+          <li>ce sistem constructiv să alegi;</li>
+          <li>cum să te ferești de greșeli costisitoare;</li>
+          <li>cum să salvezi mii și zeci de mii de euro în realizarea casei tale.</li>
         </ul>
       </div>
     </div>
@@ -924,6 +1008,11 @@ footer{border-top:1px solid var(--line);padding-block:2.8rem 5rem;font-size:.9re
 </section>
 
 </main>
+
+<div class="cta-fix" aria-hidden="false">
+  <span data-pret>250 lei</span>
+  <a class="btn btn-primary" href="#" data-buy>Planifică auditul</a>
+</div>
 
 <footer>
   <div class="wrap">
@@ -1388,6 +1477,10 @@ const FAQ=[
 ['Pot programa mai târziu, după ce completez caietul?','Nu. Rezervarea se face imediat după plată, din pagina de confirmare. Poți alege în calendar o zi mai încolo, ca să apuci să completezi capitolele 2 și 3 înainte de discuție, dar locul ți-l prinzi acum.'],
 ['Dacă nu pot ajunge la ora programată?','Muți ora din același link de programare sau ne scrii la office@inhabitstudio.ro. Nu pierzi discuția.'],
 ['Dacă nu vreau discuția, pierd ceva?','Nu. Planificatorul costă 250 lei, exact ca până acum; cele 20 de minute vin în plus, nu în preț. Îl descarci și îl folosești singur, fără nicio obligație.'],
+['Îmi e util dacă am început deja construcția?','Te ajută să vezi etapele rămase, deciziile pe care le mai ai de luat și unde se mai poate optimiza. Cât anume depinde de stadiul în care ești și de ce se mai poate schimba.'],
+['Trebuie să mă pricep la construcții?','Nu. E scris pentru oameni care vor să înțeleagă procesul, nu pentru specialiști.'],
+['Planificatorul înlocuiește un arhitect?','Nu. E un instrument care te ajută să iei decizii în cunoștință de cauză și să vorbești mai la obiect cu specialiștii din proiectul tău.'],
+['Sunt garantate economiile de care vorbiți?','Nu. Cât se poate optimiza diferă de la un proiect la altul, după teren, etapă, soluțiile tehnice și bugetul tău. Cele 45.000 de euro sunt un caz real, nu o promisiune.'],
 ['Ce primesc de fapt?','<b>Claritate.</b> Concret: un PDF de 60 de pagini, format A4, cu nouă capitole — harta procesului în 16 pași, verificările pentru teren, 50 de întrebări pentru temă, foi cu caroiaj de 1 m², patru planșe de mobilier la scară, principiile caselor eficiente energetic, comparația a cinci sisteme constructive, tabelul de buget pe camere și capitolul despre ales constructorul.'],
 ['Planificatorul este pentru tine dacă…','<ul><li>urmează să construiești prima casă;</li><li>încă îți cauți terenul;</li><li>ai terenul, dar nu știi cum să începi;</li><li>ai multe idei, dar încă nu formează o imagine coerentă;</li><li>construiești împreună cu partenerul și vreți să vă clarificați prioritățile;</li><li>vrei să înțelegi mai bine deciziile despre suprafață, orientare, eficiență și buget;</li><li>vrei să ajungi mai pregătit la arhitect.</li></ul>'],
 ['Nu este pentru tine dacă…','<ul><li>cauți un proiect de casă gata făcut;</li><li>vrei un deviz exact;</li><li>cauți soluții tehnice finale, fără proiectare;</li><li>ești deja în faza de proiect tehnic și ai autorizația;</li><li>te aștepți ca un PDF să înlocuiască arhitectul, inginerul structurist, studiul geotehnic sau proiectele de specialitate.</li></ul>'],
@@ -1425,7 +1518,8 @@ if(RM) split();
 
 <script>
   /* editorul se încarcă doar cu ?editor=<parolă> în adresă */
-  if (location.search.indexOf('editor=') > -1) {
+  if (location.search.indexOf('editor=') > -1
+      || sessionStorage.getItem('ed-jeton')) {
     window.EDITOR_CONFIG = {
       api: 'editor/api.php',
       pagina: 'audit',

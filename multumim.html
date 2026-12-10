@@ -56,6 +56,13 @@ h1{color:var(--pe-umbra);margin:0;font-size:clamp(1.9rem,3.6vw,2.6rem)}
 .pas h2{margin:0;color:var(--pe-umbra);font-size:1.12rem}
 .pas p{margin:.25rem 0 0;color:var(--pe-umbra-2);font-size:.95rem;line-height:1.5}
 .pas p.mic{margin-top:.5rem;font-size:.84rem;color:var(--pe-umbra-3)}
+/* nota despre date stă sub buton, mai mică și cu legături discrete */
+.pas p.gdpr{margin-top:.9rem;max-width:46ch;
+  /* formularul scrie cu majuscule, pe monospațiat: nota se citește normal */
+  font:400 .78rem/1.6 "Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  text-transform:none;letter-spacing:normal}
+.pas p.gdpr b{font-weight:600}
+.pas p.gdpr a{color:inherit;text-decoration:underline}
 
 /* butoanele: cel plin pentru descărcare, cel conturat pentru programare */
 .act{display:inline-block;margin-top:.7rem;border-radius:var(--r-pill);padding:.6rem 1.2rem;
@@ -168,6 +175,12 @@ footer .jos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space
               </label>
               <input class="capcana" name="adresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
               <button class="act plin" type="submit">Trimite datele</button>
+              <p class="mic gdpr">Trimițând datele, ești de acord ca <b>Inhabit Studio S.R.L.</b>
+                să le folosească pentru a te contacta și a programa auditul. Ajung pe serverul
+                nostru și pe adresa <a href="mailto:office@inhabitstudio.ro">office@inhabitstudio.ro</a>;
+                nu le dăm nimănui altcuiva. Le păstrăm cât ține relația cu tine, apoi le ștergem,
+                iar ștergerea o poți cere oricând la aceeași adresă. Detalii în
+                <a href="confidentialitate.html">Politica de confidențialitate</a>.</p>
               <p class="raspuns" id="raspuns" role="status" hidden></p>
             </form>
           </div>
@@ -208,7 +221,7 @@ var CONFIG = {
   /* Scriptul de pe serverul lor care îi trimite lui Alin datele pe email.
      Fișierul e audit-contact.php; pe pagina adevărată, pe același domeniu,
      ajunge '/audit-contact.php'. Vezi FORMULAR-CONTACT.md. */
-  endpoint: '',
+  endpoint: 'https://planificator.inhabitstudio.ro/audit-contact.php',
   calendly: 'https://calendly.com/office-inhabitstudio/audit-casa-ta-20min'
 };
 /* ═══════════════════════════════════════════════════════════════
